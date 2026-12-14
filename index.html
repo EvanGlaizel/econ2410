@@ -3,538 +3,440 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Macro Midterm Concept Drill</title>
+<meta name="theme-color" content="#1C4E80">
+<title>Study Quiz</title>
 <style>
-:root{--bg:#f6f7f4;--card:#fff;--ink:#1d2a2f;--mute:#5d6b70;--line:#d5dbd8;--acc:#0f6b6b;--ok:#2d7a4b;--okbg:#e3f2e8;--bad:#b3402f;--badbg:#f8e5e1}
-@media(prefers-color-scheme:dark){:root{--bg:#121a1d;--card:#1b2629;--ink:#e8eeec;--mute:#9aaaae;--line:#31413f;--acc:#5ec4c0;--ok:#6fd195;--okbg:#1c3a2a;--bad:#f09a8b;--badbg:#42221d}}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
-body{padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom))}
-main{max-width:640px;margin:0 auto;padding:14px 16px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.tag{font-size:13px;color:var(--acc);font-weight:600}
-.count{font-size:13px;color:var(--mute)}
-h1{font:600 21px/1.35 Georgia,'Times New Roman',serif;margin:14px 0 16px}
-.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:13px 14px;margin:0 0 10px;font:inherit;cursor:pointer}
-.opt:active{border-color:var(--acc)}
-.opt.ok{border-color:var(--ok);background:var(--okbg)}
-.opt.bad{border-color:var(--bad);background:var(--badbg)}
-.opt:disabled{cursor:default;color:var(--ink)}
-.why{margin-top:14px;padding:12px 14px;border-left:4px solid var(--acc);background:var(--card);border-radius:0 8px 8px 0;font-size:15px}
-.why b{display:block;margin-bottom:2px}
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
-.bar button{flex:1;max-width:200px;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px system-ui;cursor:pointer}
-.bar .go{background:var(--acc);border-color:var(--acc);color:var(--bg)}
-.bar button:disabled{opacity:.4}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#sheet{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:calc(14px + env(safe-area-inset-top)) 16px 30px;display:none;z-index:5}
-#sheet.on{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;max-width:640px;margin:14px auto}
-.grid button{padding:12px 0;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px system-ui;cursor:pointer}
-.grid .r{border-color:var(--ok);background:var(--okbg)}
-.grid .w{border-color:var(--bad);background:var(--badbg)}
-.grid .cur{outline:3px solid var(--acc)}
-.sh{max-width:640px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
-.sh h2{margin:0;font-size:19px}
-.sh button{padding:9px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px system-ui;cursor:pointer}
-.note{max-width:640px;margin:0 auto;color:var(--mute);font-size:14px}
-@media(prefers-reduced-motion:no-preference){.why{animation:f .18s ease-out}@keyframes f{from{opacity:0}to{opacity:1}}}
+:root{
+  --bg:#E8EDF2; --card:#FFFFFF; --ink:#13202D; --muted:#566574; --line:#C5D0DB;
+  --accent:#1C4E80; --accent-ink:#FFFFFF; --soft:#DCE6F0;
+  --ok:#17724F; --ok-bg:#DDF1E8; --bad:#A8341F; --bad-bg:#F8E1DB;
+  --serif:"Iowan Old Style","Charter","Georgia",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0F1720; --card:#17212C; --ink:#E7EEF5; --muted:#9AAAB9; --line:#2B3947;
+    --accent:#86B6E8; --accent-ink:#0F1720; --soft:#1F2D3B;
+    --ok:#5CCB9B; --ok-bg:#12332A; --bad:#F08D79; --bad-bg:#3A1E19;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+body{min-height:100vh;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:12px}
+.title{font-size:15px;font-weight:650;letter-spacing:.01em}
+.count{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.count b{color:var(--ink)}
+.jump-btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:9px 14px;font-weight:650;font-size:15px}
+.prog{height:4px;background:var(--soft)}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+
+main{max-width:640px;margin:0 auto;padding:18px 16px 8px}
+.chip{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--soft);border-radius:999px;padding:4px 11px;margin-bottom:12px}
+.q{font-family:var(--serif);font-size:20.5px;line-height:1.42;margin:0 0 18px;font-weight:500}
+.empty{color:var(--muted);font-size:16px;line-height:1.5;text-align:center;padding:48px 8px}
+
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{width:100%;text-align:left;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;min-height:58px;font-size:16px;line-height:1.38}
+.opt .l{flex:0 0 28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:14px;margin-top:-1px}
+.opt .t{flex:1;padding-top:2px}
+.opt .m{flex:0 0 auto;font-weight:800;font-size:18px;line-height:1.2;padding-top:1px}
+.opt:active:not(:disabled){transform:scale(.99)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{background:var(--ok);color:var(--card)}
+.opt.right .m{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{background:var(--bad);color:var(--card)}
+.opt.wrong .m{color:var(--bad)}
+.opt.dim{opacity:.62}
+
+.explain{margin-top:16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.5}
+.explain.ok{border-left-color:var(--ok)}
+.explain.no{border-left-color:var(--bad)}
+.explain strong{display:block;margin-bottom:4px}
+.retry{margin-top:12px;background:transparent;border:2px solid var(--line);border-radius:10px;padding:9px 14px;font-weight:600;font-size:14.5px}
+
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+nav.bottom div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nav{border-radius:12px;padding:14px;font-weight:700;font-size:16px;border:2px solid var(--accent);background:transparent;color:var(--accent)}
+.nav.primary{background:var(--accent);color:var(--accent-ink)}
+.nav:disabled{opacity:.35;cursor:default}
+
+/* jump sheet */
+.sheet-wrap{position:fixed;inset:0;z-index:20;display:none}
+.sheet-wrap.open{display:block}
+.scrim{position:absolute;inset:0;background:rgba(5,12,20,.55)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto}
+.sheet h2{margin:0 0 4px;font-size:18px}
+.sum{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.tile{position:relative;aspect-ratio:1/1;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:16px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.tile small{position:absolute;top:2px;right:5px;font-size:11px;font-weight:800}
+.tile.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.tile.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.tile.cur{box-shadow:0 0 0 3px var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:12px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.sbtn{border:2px solid var(--accent);background:transparent;color:var(--accent);border-radius:12px;padding:12px;font-weight:650;font-size:15px}
+.sbtn.danger{border-color:var(--line);color:var(--muted)}
+.close{width:100%;margin-top:10px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:13px;font-weight:700;font-size:16px}
+@media (min-width:520px){.grid{grid-template-columns:repeat(10,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main id="app"></main>
-<div class="bar">
-  <button id="prev">Back</button>
-  <button id="jump">Jump to</button>
-  <button id="next" class="go">Next</button>
+
+<header>
+  <div class="bar">
+    <span class="title" id="quizTitle">Study Quiz</span>
+    <span class="count" id="count"></span>
+    <button class="jump-btn" id="openJump" aria-haspopup="dialog">Jump</button>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<main id="main" aria-live="polite"></main>
+
+<nav class="bottom" aria-label="Question navigation">
+  <div>
+    <button class="nav" id="prev">Previous</button>
+    <button class="nav primary" id="next">Next</button>
+  </div>
+</nav>
+
+<div class="sheet-wrap" id="sheetWrap" role="dialog" aria-modal="true" aria-label="Jump to a question">
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet">
+    <h2>Jump to a question</h2>
+    <p class="sum" id="sum"></p>
+    <div class="grid" id="grid"></div>
+    <div class="legend">
+      <span>✓ correct</span><span>✗ wrong</span><span>blank = not answered</span><span>blue ring = you are here</span>
+    </div>
+    <div class="row">
+      <button class="sbtn" id="nextUn">Next unanswered</button>
+      <button class="sbtn danger" id="clearAll">Clear all answers</button>
+    </div>
+    <button class="close" id="closeJump">Back to the question</button>
+  </div>
 </div>
-<div id="sheet" role="dialog" aria-label="Jump to question">
-  <div class="sh"><h2>Jump to a question</h2><button id="close">Close</button></div>
-  <div class="grid" id="grid"></div>
-  <p class="note" id="score"></p>
-  <p class="note">Green = answered correctly, red = missed. This resets when you reload. Bookmark the page while on a question to return to it.</p>
-</div>
+
 <script>
-// [chapter, question, CORRECT, wrong, wrong, wrong, explanation]
-// Correct answer position is set automatically and varies from question to question.
+/* ---------- SETTINGS ---------- */
+const QUIZ_TITLE = "ECON 2410 Final Review";          // shown in the header and the browser tab
+const LS = "econ2410-final-v1";               // localStorage key: change it per quiz so saved answers don't mix
+
+/* ---------- QUESTION BANK ----------
+   Each question is one object in the Q array below. Fields:
+
+     t : topic label shown as a chip above the question
+     q : the question text (HTML allowed, e.g. <code>, <sub>)
+     c : the correct answer text,
+         or null when the correct answer is "None of the above"
+     w : array of wrong answers
+         - exactly 2 wrong answers when c is a string
+         - exactly 3 wrong answers when c is null (shown as A, B, C)
+     (3 wrong answers with a string c = four real options, p 0-3)
+     p : slot 0-2 where the correct answer appears among A, B, C
+         (ignored when c is null)
+     e : explanation shown after the person answers
+
+   A fourth option ("None of the above" and variants) is always added as D.
+   When c is null, D is the correct answer.
+
+   Examples (copy, paste, edit):
+
+   {t:"Arithmetic", q:"What is 2 + 2?", c:"4", w:["3","5"], p:1, e:"Basic addition."},
+   {t:"Arithmetic", q:"Which is a prime number?", c:null, w:["4","6","9"], p:0, e:"None of these is prime, so D."},
+*/
+const NOTAS=["None of the above","None of the above is correct","None of these is correct"];
 const Q=[
-// Round 1
-[7,"Two economies have the same unemployment rate. Which of these can still differ sharply between them?","How fast workers move in and out of unemployment","Whether wages depend on the price level expected","Whether markups of firms are above zero or not","Whether unemployed people count as being employed","The same rate can hide a lively labor market with many hires and separations, or a stagnant one with few. The rate alone does not reveal the flows."],
-[8,"At the natural rate of unemployment, which statement about inflation must be true?","Actual inflation equals expected inflation","Actual inflation is exactly equal to zero","Actual inflation equals the central bank target","Actual inflation is falling by a steady amount","The natural rate is where u = uₙ, so π = πᵉ. That need not mean zero inflation or the target; it depends on what is expected."],
-[9,"Output is above potential. What does this imply about unemployment?","It is below the natural rate","It is above the natural rate","It equals the natural rate","It is rising toward the natural rate","Y − Yₙ = −L(u − uₙ). A positive output gap corresponds to unemployment below its natural rate."],
-// Round 2
-[7,"A discouraged worker stops searching but would take a job if offered one. What happens to the measured rates?","Unemployment rate falls, employment rate unchanged","Unemployment rate rises, employment rate unchanged","Both rates fall by the same amount together","Both rates remain unchanged because jobs are same","The person leaves the labor force, so the unemployment rate drops. Employment is unchanged, so the employment rate is unchanged too."],
-[8,"In the original Phillips curve (θ = 0), what does low unemployment imply?","A high level of inflation","A rising rate of inflation","A falling level of inflation","No effect on inflation levels","With anchored expectations the curve links the inflation level to unemployment. The change-in-inflation version comes only when θ = 1."],
-[9,"In the medium run, which variable does monetary policy actually determine?","The inflation rate and the nominal interest rate","The unemployment rate and the output level","The natural rate of interest and potential output","The output gap and the real borrowing rate","This is neutrality of money: real variables return to their natural values, so policy only pins down inflation and the nominal rate."],
-// Round 3
-[7,"Why do the employment rate and the unemployment rate not add up to one?","They are divided by different population groups","One of them counts discouraged workers twice","Part-time workers are left out of one measure","The labor force changes every single month","Employment rate = employment / population available for work. Unemployment rate = unemployed / labor force. Different denominators."],
-[8,"Why did the original Phillips curve break down in the 1970s?","Wage setters changed how they formed expectations","Workers stopped caring about real wages entirely","Unemployment stopped affecting wage bargaining","Firms lost all of their pricing power over time","Persistent inflation raised θ, so expected inflation began to track last year's inflation and the old relation vanished."],
-[9,"Why can't a central bank simply set the real rate at rₙ right away?","It is unsure where potential is and effects take time","Interest rates cannot be changed within a single year","The real rate is set only by private lenders","The nominal rate must always move with money growth","Two complications: potential output is not observed exactly, and the economy responds to rate changes with a lag."],
-// Round 4
-[7,"Why does the nominal wage depend on the expected price level rather than the actual one?","Wages are set before the actual price level is known","Workers are unable to observe any price changes","Firms prefer to pay according to expected profits","The actual price level never affects real wages","Nominal wages are fixed for a period. If prices turn out different from expected, wages are usually not readjusted."],
-[8,"With θ = 1 and unemployment held below the natural rate forever, what happens to inflation?","It keeps rising year after year","It jumps once and then stays constant","It falls gradually back toward the target","It stays equal to the starting level","When θ = 1, π − π₋₁ = −α(u − uₙ). Below uₙ the right side is positive every year, so inflation accelerates."],
-[9,"Higher money growth is sustained permanently in the medium run. What happens to the real interest rate?","It stays at the natural rate","It rises in proportion to money growth","It falls by the amount inflation rises","It falls to zero over a long time","Neutrality: i = rₙ + gₘ. The nominal rate and inflation rise one-for-one with money growth; the real rate is unchanged."],
-// Round 5
-[7,"Which change raises the bargaining power of a worker?","The firm would find replacement costly","The unemployment rate in the economy rises","The job needs only routine, quickly learned skills","Fewer vacancies are open in other firms","Bargaining power rises when replacing the worker is costly and when finding another job is easy, which is more likely at low unemployment."],
-[8,"Expectations are anchored and there is an energy price shock. When the shock fades, what is the best-case outcome?","Inflation returns to target without a recession","Inflation stays high until a recession occurs","Inflation keeps rising at a slower rate","Inflation turns negative for several years","If πᵉ stays at the target, inflation returns to it once m + z returns to normal. No rise in unemployment is needed."],
-[9,"What does deanchoring do to the central bank's task after a positive output gap?","Inflation is above target even once output is back at potential","Inflation returns to target as soon as output is at potential","The output gap becomes impossible for it to measure","The natural rate of interest becomes negative at once","With πᵉ = π₋₁, inflation keeps rising while the gap is positive. Getting back to target then needs output below potential for a time."],
-// Round 6
-[7,"A firm pays more than the reservation wage. Which explanation matches efficiency wage theory?","Higher pay raises productivity and lowers quits","Higher pay is required by law in every market","Higher pay lets the firm cut prices to rivals","Higher pay shifts the price-setting curve downward","Efficiency wage theories link pay to worker effort, morale, and turnover. A wage above reservation makes staying more attractive."],
-[8,"Which feature separates the accelerationist Phillips curve from the original one?","It links unemployment to the change in inflation","It links unemployment to the level of wages","It assumes expectations never depend on past data","It assumes the natural rate is always zero","Under θ = 1, unemployment below uₙ means inflation is increasing, not just high."],
-[9,"What does the zero lower bound do when there is deflation?","The lowest real rate achievable is positive","The lowest real rate achievable is negative","The central bank can no longer change the output gap","The nominal rate is forced to equal the real rate","r = i − πᵉ. With i = 0 and expected deflation, r = −πᵉ > 0. The bank cannot push the real rate down enough."],
-// Round 7
-[7,"Unemployment benefits become more generous. What happens in the wage-setting and price-setting model?","The natural rate rises and the real wage is unchanged","The natural rate rises and the real wage rises too","The natural rate is unchanged and the real wage rises","The natural rate falls and the real wage is unchanged","WS shifts up and the economy moves along the flat PS line. The real wage is pinned down by the markup, so only unemployment rises."],
-[8,"Higher wage indexation (larger λ) changes the Phillips curve in which way?","Unemployment has a larger effect on inflation","Unemployment has a smaller effect on inflation","Expected inflation no longer matters to inflation","The natural rate of unemployment must fall","With indexation the slope becomes α/(1−λ). A price rise feeds back to wages within the year, which feeds back to prices."],
-[9,"What is the real rate called at which demand equals potential output?","The natural (neutral) rate of interest","The nominal policy rate in the short run","The real borrowing rate including risk premium","The zero lower bound real rate of return","rₙ is the rate consistent with Y = Yₙ. The real borrowing rate is rₙ + x, which includes the risk premium."],
-// Round 8
-[7,"Firms raise their markup. Which curve shifts, and what happens to unemployment?","PS shifts down and the natural rate rises","PS shifts up and the natural rate rises","WS shifts up and the natural rate falls","WS shifts down and the natural rate falls","A higher markup lowers the real wage implied by price setting, 1/(1+m). Higher unemployment is needed to make workers accept it."],
-[8,"Which statement about the Phillips curve in a deflation is best supported?","It weakens because nominal wages resist falling","It strengthens because real wages move more freely","It becomes the same as the accelerationist form","It disappears because the natural rate is zero","Workers accept a real wage cut via slow nominal growth but fight an overt nominal cut, so wages and inflation fall less than expected."],
-[9,"Which describes the deflation spiral?","Lower output gives deflation, raising the real rate, lowering output","Higher output gives inflation, raising the real rate again","Lower output gives deflation, lowering the real rate further","Higher output gives deflation, lowering the nominal rate","At the zero bound, more deflation means a higher real rate, which cuts spending further and creates still more deflation."],
-// Round 9
-[7,"What does the term 'natural' rate of unemployment wrongly suggest?","That it is fixed and unaffected by institutions","That it is always equal to the actual rate","That it can never differ between two countries","That it is measured directly each month","It depends on z and m, which reflect benefits, bargaining, and market power. 'Structural' would describe it better."],
-[8,"Which pair of terms is matched correctly?","Anchored expectations and θ near zero","Anchored expectations and θ equal to one","Deanchored expectations and θ equal to zero","Deanchored expectations and a constant πᵉ","Anchored: πᵉ ≈ target regardless of past inflation (θ ≈ 0). Deanchored: πᵉ tracks last year's inflation (θ → 1)."],
-[9,"The central bank is deciding how fast to tighten. Which dilemma does the model stress?","Uncertainty argues for going slow; deanchoring risk for fast","Uncertainty argues for going fast; lags argue for slow","Credibility argues for going slow; lags for going fast","The zero bound argues for going slow; risk for fast","Moving slowly lets the bank learn about potential. But the longer inflation exceeds target, the likelier expectations deanchor."],
-// Round 10
-[7,"In this model, what ultimately fixes the equilibrium real wage?","Price-setting behavior through the markup","The strength of worker bargaining power","The generosity of unemployment benefits","The level of the minimum wage in force","W/P = 1/(1+m) from price setting. Wage-setting factors change unemployment, not the real wage."],
-[8,"During the Covid inflation, what was the main channel according to the course?","A higher markup from higher input costs","Very low unemployment alone raising wages","Fully deanchored long-run expectations","A large rise in the natural rate of interest","Energy and supply chain costs raised prices given wages, which is a rise in m. Long-run expectations stayed largely anchored."],
-[9,"A fiscal consolidation (higher taxes) hits at potential. What is the medium-run composition of output?","Same output, lower consumption, higher investment","Lower output, lower consumption, lower investment","Same output, higher consumption, lower investment","Lower output, higher consumption, higher investment","The bank cuts r until Y = Yₙ again. Taxes lower consumption, and the lower rate raises investment by an offsetting amount."],
-// Round 11
-[7,"Why is a high unemployment rate bad for both employed and unemployed workers?","Job losing risk rises and job finding odds fall","Job losing risk falls and job finding odds rise","Both employed and unemployed workers see wages rise","Firms stop using both layoffs and fewer hires","Firms cut employment through fewer hires and more layoffs. The unemployed wait longer and the employed face more risk."],
-[8,"Why does the Phillips curve become tenuous at very high inflation?","Wage contracts shorten and indexation spreads","Workers ignore all information about the price level","Natural unemployment becomes equal to the inflation","Firms lower markups sharply to protect real wages","As λ nears 1, small unemployment changes give big inflation changes, so the relation eventually disappears."],
-[9,"Which best describes why economists disagree about policies like fiscal consolidation?","They differ on how fast output returns to potential","They use different definitions of the output gap","They disagree about whether the IS curve slopes down","They disagree about whether money is neutral at all","Short-run effects differ from medium-run ones. If you think adjustment is slow, you weigh the short run more."],
-// Round 12
-[7,"Perfect competition in goods markets would mean what for price setting?","Price equals marginal cost, so the markup is zero","Price equals the expected price level exactly","Price equals the wage times the unemployment rate","Price is set by the firm above the marginal cost","With m = 0, P = W and the real wage is 1. Firms with market power charge P = (1+m)W with m > 0."],
-[8,"How did Friedman and Phelps view the trade-off between inflation and unemployment?","It is temporary and comes from rising inflation","It is permanent as long as inflation is moderate","It exists only when expectations are anchored","It exists only while unemployment is above natural","Policymakers can lower u below uₙ only while inflation exceeds what was expected. Once expectations adjust, the gain vanishes."],
-[9,"A supply shock cuts potential output while actual output is unchanged. What appears?","A positive output gap and pressure on inflation","A negative output gap and pressure to deflation","No output gap because output is unchanged","A lower natural rate of interest and unemployment","Y is the same but Yₙ falls, so Y > Yₙ. Inflation rises, much like an overheating economy from demand."],
-// Round 13
-[7,"Why can the wage-setting relation be said to give involuntary unemployment?","Workers prefer jobs at the wage that is paid","Workers choose not to take the wage on offer","Firms refuse to hire anyone at positive wages","The labor force always shrinks when wages rise","Wages above the reservation wage mean the unemployed would rather be employed, unlike in a standard supply-demand model."],
-[8,"Under θ = 1, unemployment is held at exactly the natural rate. What happens to inflation?","It stays constant at last period's level","It returns to the target over several periods","It falls steadily toward zero inflation","It rises by α each period that follows","π − π₋₁ = 0, so inflation is stuck wherever it already was. Nothing pulls it back to the target."],
-[9,"What will keep inflation stable after a permanent rise in government spending?","The central bank must raise the real rate","The central bank must lower the real rate","The central bank can leave the real rate unchanged","The central bank must raise only the nominal rate","Higher G shifts IS right. To keep Y = Yₙ, a higher r is needed, so the natural rate of interest rises."],
-// Round 14
-[7,"A rise in z, such as a higher minimum wage, shifts which relation and in which direction?","Wage setting shifts up","Wage setting shifts down","Price setting shifts up","Price setting shifts down","z is defined so a higher value means a higher wage at a given u. That moves WS up, not PS."],
-[8,"Which describes the best explanation for the re-anchoring of expectations since the 1990s?","The central bank became credible about its target","Workers began ignoring all news about prices","Unemployment stayed above the natural rate","Supply shocks stopped affecting any prices","Stable inflation and a clear commitment led people to expect inflation near target even when it was temporarily higher."],
-[9,"Which statement about the medium-run nominal interest rate is correct?","It equals the natural real rate plus target inflation","It equals the natural real rate and nothing more","It is independent of the inflation target chosen","It equals the growth rate of potential output","i = r + πᵉ. In the medium run, r = rₙ and πᵉ = π̄, so a higher target means a higher nominal rate."],
-// Round 15
-[7,"The wage-setting curve slopes downward in (u, W/P) space. What is the logic?","Higher unemployment weakens workers' bargaining position","Higher unemployment strengthens workers' bargaining position","Higher unemployment raises worker productivity directly","Higher unemployment raises the reservation wage itself","With more unemployed, replacements are easy and outside jobs scarce, so wage setters choose a lower real wage."],
-[8,"Which is the most accurate reason a supply shock can have lasting effects on inflation?","Deanchored expectations amplify the first increase","Unemployment always rises sharply after the shock","The markup never returns to its earlier value","The natural rate of unemployment is always constant","If expectations adjust to the initial rise, the shock feeds on itself, as in the 1970s, instead of fading when costs normalize."],
-[9,"Which statement about the economy in a medium-run equilibrium is accurate?","Output, unemployment, and the real rate sit at natural levels","Output equals potential but the real rate can differ","Inflation is zero and unemployment equals zero","Inflation is rising but the output gap is zero","Y = Yₙ, u = uₙ, r = rₙ, π = π̄ = πᵉ. Inflation equals target, which need not be zero."],
-// Round 16
-[7,"Firms shrink employment using only fewer hires, with no layoffs. Who is hurt most directly?","The unemployed, who wait longer to find a job","The employed, who now face a higher risk of layoff","Both groups equally, since the flows are symmetric","Neither group, since the unemployment rate is stable","Fewer hires mean fewer openings and more applicants per opening. Employed workers are hurt only if layoffs also rise."],
-[8,"Expected inflation rises by 2 points while unemployment and (m + z) stay put. What happens to inflation?","It rises by 2 points, one for one","It rises by 2 points divided by alpha","It rises by less than 2 points, set by theta","It is unchanged until wages are renegotiated","π = πᵉ + (m + z) − αu. Expected inflation enters with a coefficient of exactly one, whatever θ is."],
-[9,"The risk premium x rises permanently and the economy is at potential. What must the central bank do to keep output at potential?","Lower r so the real borrowing rate stays the same","Raise r so the real borrowing rate rises further","Leave r alone since only the IS curve moves","Raise r to offset the lower consumption demand","Demand depends on r + x. If x rises, r must fall by the same amount, so rₙ falls while the borrowing rate is unchanged."],
-// Round 17
-[7,"The share of unemployed workers leaving unemployment each month rises. What happens to average unemployment duration?","It falls, since it is the inverse of that share","It rises, since more flows mean more turnover","It is unchanged unless the unemployment rate moves","It rises, since leavers include those who quit searching","Duration = 1 / (share leaving). Leaving includes both finding a job and dropping out, but the inverse relation still holds."],
-[8,"A larger alpha is estimated, with m and z unchanged. What happens to the natural rate of unemployment?","It falls, since uₙ = (m + z) / α","It rises, since unemployment matters more for wages","It is unchanged, since α is only a slope parameter","It rises, since inflation reacts more strongly","α only scales the effect of u on inflation, but uₙ = (m + z)/α, so a bigger α lowers the natural rate."],
-[9,"A permanent rise in consumer confidence occurs and the economy was at potential. What happens to the natural rate of interest?","It rises, since higher r is needed to hold output down","It falls, since higher confidence lowers the risk premium","It is unchanged, since confidence is not a policy lever","It falls, since output must be reduced by the central bank","IS shifts right. To keep Y = Yₙ the real rate must be higher, so rₙ rises."],
-// Round 18
-[7,"A worker outside the labor force starts searching and has not yet found a job. What happens to the measured rates?","Unemployment rate rises and participation rate rises","Unemployment rate rises and participation rate is unchanged","Unemployment rate is unchanged and participation rises","Both are unchanged until the worker finds a job","The person moves into the labor force as unemployed. Labor force and unemployed both rise, so both rates go up."],
-[8,"With θ = 1, unemployment is above the natural rate. Which statement is correct?","Inflation is falling, though it may still be positive","Inflation is negative, since unemployment is too high","Inflation returns to the target level next year","Inflation is constant at the level of last year","π − π₋₁ = −α(u − uₙ) < 0. The change is negative, but the level can remain positive for a long time."],
-[9,"Output stays above potential, but expectations remain fully anchored at target. What happens to inflation?","It stays above target at a constant level","It rises further each period that follows","It falls back toward the target gradually","It equals expected inflation from now on","With πᵉ = π̄, π − π̄ = (α/L)(Y − Yₙ). A constant gap gives a constant inflation excess, not acceleration."],
-// Round 19
-[7,"Workers and firms both expect prices to double. What happens to wages in the model?","Nominal wage doubles and the real wage is unchanged","Nominal wage doubles and the real wage doubles","Nominal wage is unchanged and the real wage halves","Nominal wage rises less than double as u rises","Both sides care about W/P, so a doubled expected price level doubles the nominal wage and leaves the real wage alone."],
-[8,"Policy holds unemployment below the natural rate for a long time under the original Phillips curve (θ = 0). What results?","Inflation stays permanently above target, not rising","Inflation rises steadily with no limit at all","Inflation returns to target as expectations adjust","Inflation falls since firms raise markups less","With θ = 0 the gap in inflation is α(uₙ − u), a constant. Accelerating inflation requires θ = 1."],
-[9,"The central bank raises the policy rate. How is this shown in the IS-LM diagram?","A move up along the IS curve as LM shifts up","A shift of the IS curve to the left at that rate","A shift of the PC curve to the right in output","A move along LM to a point of higher output","The policy rate is the LM line. IS is unchanged, so the economy slides up along IS to lower output."],
-// Round 20
-[7,"Prices turn out higher than wage setters expected after nominal wages were fixed. What is the real wage?","Lower than the real wage that was intended","Higher than the real wage that was intended","The same as intended, since W/P is set by markup","Higher, since firms respond to higher prices","W was set using Pᵉ. If P > Pᵉ, then W/P is below what was targeted when wages were set."],
-[8,"Unemployment is below the natural rate for one year and then returns to it. With θ = 1, what happens to inflation?","It stays at its higher level and does not return","It returns to its earlier level the next year","It keeps rising by the same amount each year","It falls below its earlier level the next year","The gap raised π once. When u = uₙ, π − π₋₁ = 0, so inflation stays at the new, higher level."],
-[9,"The nominal money stock doubles permanently in the medium run. What happens to real money M/P?","It is unchanged because the price level doubles","It doubles because prices adjust only partially","It is unchanged because the real rate also falls","It falls because higher inflation reduces demand","Real money demand is Yₙ L(rₙ + π̄), which is constant. So P must rise in proportion to M."],
-// Round 21
-[7,"A fall in u raises the real wage chosen in wage setting. How is this shown in the diagram?","A movement along the WS curve","An upward shift of the WS curve","A downward shift of the PS curve","An upward shift of the PS curve","u is on the horizontal axis. A change in u moves along WS. Only a change in z shifts WS."],
-[8,"Which statement about Friedman's temporary trade-off argument is correct?","It comes from inflation exceeding what was expected","It comes from inflation being high in general","It comes from wage setters ignoring real wages","It comes from a lower natural rate of unemployment","Unemployment falls below uₙ only when inflation surprises wage setters. Once expectations adjust, the gain disappears."],
-[9,"The nominal rate is zero and expected inflation falls from −1% to −3%. What happens to the real rate?","It rises by two points","It falls by two points","It is unchanged since i is fixed at zero","It rises by one point only","r = i − πᵉ = 0 − (−3%) = 3%, up from 1%. Deeper expected deflation raises the real rate when i cannot fall."],
-// Round 22
-[7,"Both m and z rise at once. What happens to the natural rate and the real wage?","Natural rate rises and the real wage falls","Natural rate rises and the real wage rises","Natural rate falls and the real wage falls","Natural rate is ambiguous and the real wage falls","WS shifts up and PS shifts down, so unemployment must rise. The real wage is 1/(1+m), which falls."],
-[8,"An energy shock lifts m, but actual unemployment stays at the old natural rate and θ = 0. What happens to inflation?","It rises above expected inflation","It stays equal to expected inflation","It falls below expected inflation","It rises only if expectations de-anchor","The natural rate rises, so u < uₙ. By π − πᵉ = −α(u − uₙ), inflation rises above expected."],
-[9,"Which describes the effect of a larger labor force L on the Phillips curve in output terms?","The slope α/L falls, so the PC is flatter","The slope α/L rises, so the PC is steeper","The PC shifts left since potential output rises","The PC is unaffected since L cancels out entirely","π − πᵉ = (α/L)(Y − Yₙ). Holding α fixed, a bigger L means a given output gap represents a smaller unemployment gap."],
-// Round 23
-[7,"Employed workers leave the labor force and nobody else moves. What happens to the unemployment rate?","It rises, since the labor force shrinks","It falls, since fewer people are employed","It is unchanged, since nobody became unemployed","It rises, since the number unemployed rises","Unemployed U stays the same while L falls, so U/L rises. This shows why the rate alone can mislead."],
-[8,"All labor contracts become fully indexed (λ near one). What happens to the effect of unemployment on inflation?","It becomes very large since α/(1−λ) is huge","It becomes zero since wages track actual prices","It is unchanged since indexation affects only levels","It becomes negative since wages overshoot prices","Prices raise wages within the year, which raises prices again. Small unemployment changes then produce large inflation changes."],
-[9,"What does an economy at potential output imply for unemployment?","It equals the natural rate, which is above zero","It equals zero since all workers are employed","It equals the actual rate of last period","It equals the rate where inflation is zero","Y = Yₙ means u = uₙ. The natural rate is positive because of frictions, bargaining, and markups."],
-// Round 24
-[7,"Employment protection makes layoffs costlier for firms. Which pair of effects is most likely?","Smaller flows and longer unemployment duration","Larger flows and shorter unemployment duration","Smaller flows and shorter unemployment duration","Larger flows and longer unemployment duration","Firms hire less when firing is costly, so flows shrink and the unemployed wait longer. The rate itself may barely change."],
-[8,"Why do workers accept a 2% real wage cut from 4% inflation but fight a 2% nominal cut?","Nominal cuts feel worse, a form of money illusion","Real wages differ between the two cases in size","Firms pay less in the first case than the second","Expected inflation is zero in the first case only","In both cases the real wage falls by 2%. The different reaction is why the Phillips curve weakens near zero inflation."],
-[9,"Before an energy shock hits, which set of conditions lets a central bank safely do nothing?","Short-lived shock, real wage cut accepted, anchored expectations","Long-lived shock, real wage cut resisted, anchored expectations","Short-lived shock, real wage cut resisted, anchored expectations","Short-lived shock, real wage cut accepted, deanchored expectations","If m returns quickly, z falls to offset it, and θ stays near zero, inflation returns to target by itself."],
-// Round 25
-[7,"Why is the price-setting curve flat in the unemployment and real wage diagram?","Constant returns to labor fix W/P at 1/(1+m)","Firms ignore unemployment when they hire workers","Workers have no bargaining power over their pay","The markup rises with the unemployment rate itself","With Y = N, marginal cost is W and the real wage implied by pricing depends only on the markup."],
-[8,"If α, m and z all double, what happens to the natural rate of unemployment?","It is unchanged since uₙ = (m + z)/α","It doubles since m + z doubles","It halves since α doubles","It rises by less than double","uₙ = (m + z)/α. Doubling numerator and denominator leaves the ratio unchanged."],
-[9,"What does a permanent tax increase do to the natural rate of interest?","It falls, since lower r is needed to hold output","It rises, since higher r offsets lower demand","It is unchanged since taxes are not in rₙ","It rises, since consumption falls permanently","Higher T shifts IS left. To keep Y = Yₙ the central bank must eventually set a lower r."],
-// Round 26
-[7,"Bargaining theory and efficiency wage theory share which prediction?","Higher unemployment leads to lower real wages","Higher unemployment leads to higher real wages","Wages equal the reservation wage in equilibrium","Wages are independent of conditions in the market","Both stories imply a downward-sloping wage-setting relation, even though they differ on why firms pay above reservation."],
-[8,"Why did inflation fall when commodity prices turned around after Covid?","Anchored expectations meant no amplification of the shock","Unemployment rose sharply and cut wage growth","The natural rate of unemployment fell below zero","The markup is forced down by the central bank","With expectations anchored, the burst came from m alone. When the cost shock faded, nothing kept inflation up."],
-[9,"Fiscal consolidation happens when the nominal rate is already at zero. What is the problem?","The central bank cannot cut r to offset the fall in output","The central bank must raise r to offset the tax rise","The IS curve does not shift when the rate is zero","Output rises in the short run before it falls","The monetary offset that would restore Y = Yₙ is unavailable, so the output fall is larger and lasts longer."],
-// Round 27
-[7,"Separations rise because many more workers switch jobs. What can be said about the unemployment rate?","It can stay unchanged","It must rise, since separations are higher","It must fall, since hires are higher","It must rise, since turnover is wasteful","Job-to-job moves are separations that never pass through unemployment. Flows can rise without changing the rate."],
-[8,"A model has θ = 0.5. What does this mean for expected inflation?","It sits halfway between the target and last year's inflation","It equals half of the target inflation rate","It equals half of last year's inflation rate only","It equals the target in half of the years","πᵉ = (1 − θ)π̄ + θπ₋₁. With θ = 0.5, both terms get equal weight."],
-[9,"The central bank cuts r after a fiscal consolidation to keep output at potential. What is the effect on investment?","Investment rises, offsetting the fall in consumption","Investment falls along with consumption in demand","Investment is unchanged since output is unchanged","Investment falls since the tax rise reduces saving","Demand must stay equal to Yₙ. Lower consumption from higher taxes is offset by higher investment from the lower real rate."],
-// Round 28
-[7,"Only one firm raises its markup. How does this affect its own workers' real wage?","Barely at all, since its product is a small share of spending","Strongly, since its prices rise one for one with markup","It rises, because the firm pays more of its profit","It falls by the full amount of the markup increase","A single firm's price is a small part of a worker's consumption basket. If all firms raise markups, the real wage falls."],
-[8,"Policymakers hold unemployment low and expectations adjust. What happens to the Phillips trade-off?","It fades because θ rises with persistent inflation","It strengthens since inflation becomes more predictable","It is permanent since the natural rate is constant","It disappears only if wages become more rigid","Persistent inflation makes people use last year's inflation, so the level trade-off turns into a trade-off with the change."],
-[9,"The risk premium x rises and the central bank cuts r by the same amount. What happens to output?","It is unchanged since r + x is unchanged","It rises since the lower r stimulates investment","It falls since x has a larger effect than r","It rises since the central bank is expansionary","Investment depends on r + x. If the sum is unchanged, demand and output stay at their previous level."],
-// Round 29
-[7,"Why is higher unemployment described as a discipline device?","It reconciles wage demands with what firms will pay","It lowers the markup firms charge on their goods","It raises worker productivity without changing wages","It lets firms set wages independent of price level","If wage setting asks for more than price setting allows, unemployment rises until the real wage workers accept matches firms' pricing."],
-[8,"In the best-case supply shock scenario, why is no recession needed?","Inflation returns to target when m + z returns to normal","Unemployment is always below natural during shocks","Expected inflation adjusts upward right away","The natural rate of unemployment is permanently lower","With anchored πᵉ = π̄, once the shock ends u = uₙ and inflation equals expected inflation, which is the target."],
-[9,"A recession leaves the central bank unable to reach a negative rₙ. What is the main danger?","A deflation spiral with falling output","An inflation spiral with rising output","A permanent rise in potential output","A rise in the natural rate of unemployment","The lowest feasible real rate stays above rₙ, so output stays low and may deflate further, pushing the real rate up."],
-// Round 30
-[7,"A recession pushes the economy to high unemployment. Which statement about the natural rate is best?","It is unchanged unless m or z changes","It rises one for one with actual unemployment","It falls since firms will hire at lower wages","It equals actual unemployment in the medium run","uₙ depends on m, z, and α. Cyclical swings in actual u do not move it, although actual u returns toward it."],
-[8,"Which statement about the output gap and inflation expectations is correct?","The gap's effect on inflation depends on how expectations form","The gap affects inflation only in the original curve","The gap has no effect when expectations are anchored","The gap affects only the level of expected inflation","Under anchoring it affects the level of inflation relative to target, and under deanchoring it affects the change in inflation."],
-[9,"What does the propagation mechanism of a shock refer to?","The dynamic effects of the shock on output over time","The original source of the shock to the economy","The central bank's decision to react to the shock","The size of the shock at the moment it hits","Shocks hit continually. Their dynamic effects, which may build up, persist, or fade, are the propagation mechanism."],
-// Round 31
-[7,"The minimum wage rises while the markup is unchanged. What happens in equilibrium?","Natural rate rises, real wage is unchanged","Natural rate rises, real wage rises as well","Natural rate is unchanged, real wage rises","Natural rate falls, real wage is unchanged","Higher z shifts WS up, but PS is pinned by the markup, so only unemployment adjusts."],
-[8,"Inflation is 5%, the target is 2%, and u returns to uₙ. What differs between θ = 0 and θ = 1?","θ = 0 returns to target; θ = 1 stays at 5%","θ = 0 stays at 5%; θ = 1 returns to target","Both return to target, but θ = 1 returns faster","Both stay at 5% until expectations are revised","With θ = 0, πᵉ = π̄ so π = π̄ at uₙ. With θ = 1, πᵉ = 5% so π = 5%."],
-[9,"The real rate sits above rₙ and expectations are anchored. What happens to output and inflation?","Output falls below potential, inflation falls below target","Output falls below potential, inflation rises above target","Output rises above potential, inflation falls below target","Output is unchanged, inflation falls below target","IS: higher r means Y < Yₙ. PC: negative gap means π < πᵉ = π̄."],
-// Round 32
-[7,"Antitrust enforcement lowers the markup. What happens to the real wage and the natural rate?","Real wage rises, natural rate falls","Real wage rises, natural rate rises","Real wage falls, natural rate falls","Real wage is unchanged, natural rate falls","PS rises to 1/(1+m). The economy moves along WS to a higher W/P, which is only consistent with lower unemployment."],
-[8,"Inflation is above expected inflation in an economy with anchored expectations. What can you infer?","Unemployment is below the natural rate","Unemployment is above the natural rate","The natural rate of unemployment is zero","Expectations must have become deanchored","π − πᵉ = −α(u − uₙ) > 0 requires u < uₙ."],
-[9,"The central bank overestimates potential output. What is the likely result?","It sets r too low and inflation rises","It sets r too high and output falls","It sets r correctly since inflation signals the gap","It leaves r alone and nothing happens","Overestimating Yₙ makes a positive gap look like a shortfall. Policy is too loose, and inflation exposes the error."],
-// Round 33
-[7,"Bargaining power and the markup both rise. What happens to the real wage?","It falls, since PS alone fixes it","It rises, since bargaining power dominates","It is ambiguous, since the shifts offset","It is unchanged, since both effects cancel","The real wage is 1/(1+m) regardless of bargaining power. Stronger bargaining only raises unemployment."],
-[8,"Unemployment falls permanently by one point below uₙ. How does θ = 1 compare with θ = 0?","θ = 1 gives rising inflation, θ = 0 a higher constant","θ = 1 gives a higher constant, θ = 0 rising inflation","Both give rising inflation at the same pace","Both give a higher constant level of inflation","θ = 0: level shifts by α once. θ = 1: Δπ = α every period, so inflation accelerates."],
-[9,"A permanent rise in government spending occurs and the central bank holds Y at Yₙ. What happens to investment?","It falls, since rₙ is higher","It rises, since output is unchanged","It is unchanged, since Y is unchanged","It rises, since spending raises profits","Y = C + I + G. G rises with Y fixed, so private demand falls. Higher r lowers I."],
-// Round 34
-[7,"Pᵉ rises while u and z are unchanged. What happens to the nominal wage and the real wage W/Pᵉ?","W rises proportionally, W/Pᵉ is unchanged","W is unchanged, W/Pᵉ falls","W rises less, W/Pᵉ falls","W rises more, W/Pᵉ rises","W = PᵉF(u, z). W/Pᵉ depends only on u and z, so it is unchanged."],
-[8,"Inflation falls 6%, 5%, 4% with θ = 1. What must be true of unemployment in those years?","It was above the natural rate each year","It was below the natural rate each year","It was equal to the natural rate each year","It was rising above the natural rate each year","Δπ = −α(u − uₙ) < 0 requires u > uₙ. Rising unemployment is not required."],
-[9,"Expected inflation rises and the central bank leaves the nominal rate unchanged. What happens?","Real rate falls and output rises","Real rate rises and output falls","Real rate is unchanged and output is unchanged","Real rate falls and output falls","r = i − πᵉ. Lower real rate raises investment, so Y exceeds Yₙ and inflation rises."],
-// Round 35
-[7,"Unemployment rises and Pᵉ is fixed. What happens to wages and to the price level?","Wages fall, and so does the price level","Wages fall, but the price level rises","Wages rise, and so does the price level","Wages fall, but the price level is unchanged","Lower W reduces cost, and P = (1+m)W falls with it. The price effect comes through the markup."],
-[8,"After a temporary rise in m has lifted inflation, m returns to normal. With θ = 1, what happens to inflation?","It stays elevated until a recession occurs","It falls back to its earlier level at once","It keeps rising since unemployment is low","It falls below its earlier level at once","With θ = 1, πᵉ = π₋₁. At uₙ there is no force to pull inflation down."],
-[9,"Output is above potential now, policy works with a lag, and the bank waits for inflation to fall. What is the likely result?","Overtightening leaves output below potential","Inflation returns to target with no output loss","Output stays above potential for a long time","Potential output falls to match demand","Policy has delayed effects. Waiting until inflation has fallen means rates are already too high."],
-// Round 36
-[7,"The share of unemployed workers leaving each month doubles, yet the unemployment rate is unchanged. What happened?","Inflows into unemployment rose as well","Inflows into unemployment fell sharply","The labor force doubled in size","Participation fell by exactly half","Unemployment is stable when inflows equal outflows. Faster outflow with no change in the rate needs larger inflows."],
-[8,"Credibility of the central bank rises and θ falls. What happens to the cost of reducing inflation?","The extra unemployment needed is smaller","The extra unemployment needed is larger","The extra unemployment needed is unchanged","The natural rate of unemployment must fall","With low θ, expected inflation stays near target, so less slack is needed to pull inflation down."],
-[9,"Potential output falls permanently because the natural rate of unemployment rises. What happens to rₙ?","It rises, since demand exceeds lower potential","It falls, since output is lower than before","It is unchanged, since rₙ depends only on policy","It falls, since investment demand weakens","At the old rₙ demand would exceed the new, lower Yₙ. Higher r is needed to bring it down."],
-// Round 37
-[7,"Which describes how a fall in u differs from a rise in z in the wage-setting diagram?","The fall in u is a movement along WS; the rise in z shifts WS","Both shift WS in the same direction by the same amount","The fall in u shifts PS; the rise in z shifts WS","The fall in u shifts WS; the rise in z moves along WS","u is the horizontal axis, so it moves along the curve. z is a parameter, so it shifts the curve."],
-[8,"Which distinguishes wage indexation from deanchored expectations?","Indexation responds to current prices; deanchoring to past inflation","Indexation responds to past prices; deanchoring to current inflation","Indexation lowers α; deanchoring raises α","Both respond only to the inflation target","Indexed wages move with actual P within the year. Deanchored expectations extrapolate last year's inflation."],
-[9,"A temporary rise in the policy rate is followed by a return to rₙ. What is the medium-run effect on output?","None, since real variables return to natural levels","Output is permanently lower after the tightening","Output is permanently higher because inflation fell","Output is lower until the money stock is restored","Neutrality: temporary monetary policy affects Y in the short run, not in the medium run."],
-// Round 38
-[7,"Unemployment benefits rise and the markup rises. What happens to unemployment and the real wage?","Unemployment rises and the real wage falls","Unemployment rises and the real wage rises","Unemployment is ambiguous and the real wage falls","Unemployment rises and the real wage is unchanged","WS up and PS down both raise uₙ. The real wage is set by PS, so it falls."],
-[8,"High inflation occurs together with high unemployment. When is this consistent with the Phillips curve?","When uₙ and expected inflation have risen","When uₙ has fallen and expected inflation is low","When expectations are anchored and u is below uₙ","When the markup has fallen and α is large","A higher m raises uₙ, so high u need not signal slack. Together with high πᵉ this gives stagflation."],
-[9,"Which change in the economy raises both the nominal rate and the real rate in the medium run?","A permanent rise in government spending","A permanent rise in the inflation target","A permanent rise in money growth","A permanent fall in the risk premium","Fiscal expansion raises rₙ, and i = rₙ + π̄ rises too. Target and money growth move only i."],
-// Round 39
-[7,"A recession pushes unemployment up. What happens to the real wage in the medium run?","It returns to 1/(1+m)","It stays below 1/(1+m) for good","It rises above 1/(1+m) for good","It follows the unemployment rate upward","PS is flat, so the medium-run real wage is set by the markup, whatever happened to u in between."],
-[8,"Unemployment benefits are cut permanently while u stays at the old natural rate (θ = 0). What happens?","Inflation falls below expected inflation","Inflation rises above expected inflation","Inflation is unchanged since u is unchanged","Inflation falls only if expectations adjust","Lower z lowers uₙ, so u > uₙ. By the Phillips curve inflation falls below πᵉ."],
-[9,"Which statement describes the deflation spiral and the Fisher relation correctly?","Lower expected inflation raises r at a given i","Lower expected inflation lowers r at a given i","Higher nominal rates raise expected inflation","The Fisher relation does not matter at zero","r = i − πᵉ. With i stuck at zero, falling πᵉ pushes r up, which depresses output."],
-// Round 40
-[7,"Firms with market power raise markups. Why does this raise the natural rate of unemployment?","The real wage falls, so wage setters need higher u to accept it","The real wage rises, so firms hire fewer workers","Workers lose bargaining power, so WS shifts down","Labor supply falls, so unemployment must rise","PS moves down and the economy slides along WS to a point with lower real wage and higher unemployment."],
-[8,"Two economies are identical except θ. A demand boom holds u below uₙ for three years. Which ends with higher inflation?","The economy with the higher θ","The economy with the lower θ","Both end at the same level of inflation","Neither, since inflation returns to target","Higher θ means each year's excess feeds into next year's expectations, so inflation accumulates."],
-[9,"Expectations are anchored and the target rises permanently. What happens in the medium run?","Inflation and the nominal rate rise; the real rate is unchanged","Inflation rises and the real rate rises","Inflation rises and the real rate falls","Inflation rises but the nominal rate is unchanged","i = rₙ + π̄. A higher target raises π and i one-for-one, with rₙ untouched."],
-// Round 41
-[7,"A permanent change leaves wage setting and price setting unchanged. What can still change unemployment flows?","Faster hiring and separations without any change in the rate","Nothing, since flows are fixed by uₙ","Only a change in the markup","Only a change in the real wage","The rate depends on the balance of flows, not on their size. Both can scale up or down."],
-[8,"Inflation is 2.5%, expected inflation is 2%, and u = 4%. What does this imply about uₙ?","uₙ is above 4%","uₙ is below 4%","uₙ is exactly 4%","uₙ cannot be inferred from this","π > πᵉ requires u < uₙ. So the natural rate must be higher than 4%."],
-[9,"The nominal rate is zero. How does a higher inflation target ease the zero bound problem?","It lowers the lowest real rate that can be achieved","It raises the lowest real rate that can be achieved","It raises rₙ so that fewer cuts are needed","It makes the nominal rate negative in recessions","Real rate floor = −πᵉ. A higher target means expectations are higher, so the floor is lower."],
-// Round 42
-[7,"Prices come out above expectations after wages are set. What happens to employment?","Real wage is low, firms hire more, and u falls below uₙ","Real wage is high, firms hire less, and u rises above uₙ","Real wage is unchanged, so u equals uₙ","Real wage is low, firms hire less, and u rises","With W fixed and P above Pᵉ, W/P is below target. Labor is cheaper, so employment expands."],
-[8,"At u = uₙ, θ = 1, expectations are always correct. Which feature of this case is most important?","Expectations are right yet inflation can sit anywhere","Expectations are wrong so inflation falls over time","Expectations are right so inflation equals the target","Expectations are irrelevant since u = uₙ","π = πᵉ = π₋₁ at uₙ. Any level of inflation can persist, since nothing anchors it."],
-[9,"The central bank underestimates potential output. What is the likely result?","It keeps r too high and output stays below potential","It keeps r too low and output rises above potential","It sets r correctly since PC reveals the gap","It leaves r unchanged and output is unaffected","It thinks the economy is overheated when it is not, so policy is too tight."],
-// Round 43
-[7,"Why can unemployment not stay below uₙ forever?","Wage setters eventually revise expectations upward","Firms eventually lower their markups","Workers eventually leave the labor force","The real wage eventually falls permanently","Prices keep exceeding expectations only while wage setters under-predict. They learn and raise W, ending the gap."],
-[8,"Inflation target rises permanently and expectations are anchored to it. What is inflation at uₙ?","The new, higher target","The old target","Zero","The old target plus α","Anchored expectations follow the target, so πᵉ = π̄ and at uₙ π = πᵉ."],
-[9,"A fiscal expansion occurs at potential and the central bank does nothing. Under deanchoring, what follows?","Rising inflation as long as output exceeds potential","Constant inflation above target at higher output","Falling inflation as output returns on its own","Rising output but constant inflation","IS shifts right so Y > Yₙ. With θ = 1, Δπ > 0 every period the positive gap lasts."],
-// Round 44
-[7,"Unemployment rises. Which combination of flow changes could explain it?","More job losses, fewer hires, or both together","Fewer job losses and more hires together","Only fewer hires, since losses never change","Only more job losses, since hires never change","The rate rises when inflow into unemployment rises, outflow falls, or both."],
-[8,"A rise in m with α fixed, θ = 1, and u left at the old uₙ. What happens to inflation?","It rises each year that unemployment is held there","It rises once and then stays constant","It is unchanged until expectations adjust","It falls each year toward the target","The new uₙ is higher, so u < uₙ and Δπ = −α(u − uₙ) > 0 every year."],
-[9,"Taxes rise and the bank cuts r to keep output at potential. What happens to total demand and its composition?","Total demand is unchanged; consumption falls, investment rises","Total demand falls; consumption and investment both fall","Total demand is unchanged; consumption rises, investment falls","Total demand rises; consumption falls, investment rises","The rate cut exactly offsets the tax rise in total demand, but it does so by shifting spending from consumption to investment."],
-// Round 45
-[7,"Which single factor changes the equilibrium real wage in the model?","The markup","The minimum wage","Unemployment benefits","Bargaining power of workers","PS is flat, so the real wage is fixed by 1/(1+m). Wage-side factors shift WS and change only unemployment."],
-[8,"What is the correct chain in the Phillips curve from low unemployment to inflation?","Lower u raises W given Pᵉ, which raises P through the markup","Lower u lowers W given Pᵉ, which raises P through the markup","Lower u raises P, which raises W given the markup","Lower u raises the markup, which raises W and P","Tight labor markets raise W/Pᵉ demands. Firms pass the higher cost into prices at a given markup."],
-[9,"Output is below potential and expectations are anchored. What do we infer about inflation and unemployment?","Inflation is below target and u is above uₙ","Inflation is above target and u is above uₙ","Inflation is below target and u is below uₙ","Inflation is above target and u is below uₙ","Y < Yₙ means u > uₙ, and π − π̄ = (α/L)(Y − Yₙ) < 0."],
-// Round 46
-[7,"Inflows into and outflows from unemployment each halve. What happens to the rate and to duration?","Rate unchanged, duration doubles","Rate falls, duration doubles","Rate unchanged, duration halves","Rate rises, duration halves","Balanced flows keep u constant. Half the share leaving each month means twice the average wait."],
-[8,"Why does inflation fall less than predicted when it is near zero and u > uₙ?","Workers resist cuts in nominal wages","Firms lower their markups further","Expectations become fully deanchored","The natural rate of unemployment falls","Overt nominal cuts are resisted, so wages and prices fall by less than the Phillips curve suggests."],
-[9,"Which is the best statement of why short-run and medium-run effects of a policy differ?","Real variables return to natural levels as prices and expectations adjust","Real variables never return to natural levels","Prices never adjust in the short run","Expectations never adjust in the medium run","Wages and prices adjust over time and expectations catch up, so effects on Y, u, and r fade."],
-// Round 47
-[7,"A rise in the markup moves the equilibrium along which curve?","The WS curve, which does not shift","The PS curve, which does not shift","Neither curve, since both shift","The WS curve, which shifts up","Only PS shifts. The new equilibrium is where the shifted PS meets the unchanged WS."],
-[8,"Higher α with θ = 1 and u below uₙ by one point. What happens to the acceleration of inflation?","It is faster, since Δπ = −α(u − uₙ)","It is slower, since uₙ rises with α","It is unchanged, since α does not enter","It is faster only if uₙ is unchanged","The slope scales the response to the unemployment gap. If uₙ changes with α, the gap changes too."],
-[9,"A central bank cuts r below rₙ. Which describes the medium-run effect if expectations stay anchored?","Output returns to Yₙ once r returns to rₙ; no lasting change","Output stays above Yₙ as long as inflation is positive","Inflation rises each year while r is below rₙ","The natural rate of interest falls to match r","Neutrality implies temporary monetary policy fades. With anchored πᵉ, inflation stays above target but constant."],
-// Round 48
-[7,"Which variable adjusts to reconcile the real wage from WS with that from PS?","Unemployment","The markup","The expected price level","Worker bargaining power","W/P = F(u, z) must equal 1/(1+m). Only u is free, so it moves until the two coincide."],
-[8,"Why does the temporary Phillips trade-off exist only while inflation exceeds expectations?","Unemployment falls only when wage setters under-predict prices","Unemployment falls whenever inflation is positive","Unemployment falls when the markup is high","Unemployment falls only if the target is raised","Real wages are below target only when prices surprise. Once expectations catch up, the effect is gone."],
-[9,"Taxes are cut at potential and the bank keeps output at Yₙ. What happens to consumption and investment?","Consumption rises and investment falls","Consumption falls and investment rises","Both rise since taxes are lower","Both are unchanged since output is unchanged","Disposable income rises, but a higher r is needed to hold Y at Yₙ, so investment falls."],
-// Round 49
-[7,"A wage rise of 5% with no change in the markup leads to what change in prices?","Prices rise 5%, leaving the real wage unchanged","Prices rise less than 5%, raising the real wage","Prices are unchanged, raising the real wage","Prices rise more than 5%, lowering the real wage","P = (1+m)W. With m fixed, P moves one-for-one with W and W/P stays at 1/(1+m)."],
-[8,"Persistent inflation raises θ. Which consequence for policy follows?","Disinflation requires slack because expectations follow past inflation","Disinflation is easier since expectations anchor itself","Disinflation is impossible since uₙ is rising","Disinflation requires lower α in the economy","With θ near one, inflation is persistent, so only a spell with u above uₙ can reduce it."],
-[9,"A shock lowers demand and the nominal rate is stuck at zero. Which condition turns it into a spiral?","Falling expected inflation raises the real rate further","Rising expected inflation lowers the real rate further","Anchored expectations hold the real rate steady","A fall in potential output raises rₙ","Lower output means lower inflation, which lowers πᵉ and raises r, which lowers output again."],
-// Round 50
-[7,"Which condition ensures that the economy stays at the natural rate in the medium run?","Expectations are not systematically wrong","Prices are fully rigid at all horizons","The markup equals zero at all times","Wages never respond to unemployment","Without systematic error, P = Pᵉ on average, so WS and PS are consistent at u = uₙ."],
-[8,"Expectations of inflation are anchored and u > uₙ. Which describes inflation compared with the target?","Below the target, at a constant gap","Below the target, with a growing gap","Above the target, at a constant gap","Equal to the target while u is high","π − π̄ = −α(u − uₙ) < 0. With anchored expectations the gap is constant, not growing."],
-[9,"If the expected inflation rate rises, what happens to the PC curve and what must policy do to restore the target?","PC shifts up; output must fall below potential","PC shifts down; output must rise above potential","PC is unchanged; output must stay at potential","PC shifts up; output must rise above potential","At every Y inflation is now higher. Getting π back to π̄ needs a negative gap."],
-// Round 31
-[7,"z rises while the markup m falls. What can be said for sure?","The real wage rises; the natural rate change is unclear","The real wage falls; the natural rate must rise","The real wage rises; the natural rate must fall","The real wage is unchanged; the natural rate rises","A lower m lifts the PS line, raising W/P. A higher z lifts WS. The two push unemployment in opposite directions."],
-[8,"With θ > 0, a supply shock causes a one-year spike in inflation, then unemployment equals uₙ. What happens next year?","Inflation stays above target, carrying part of the spike","Inflation returns exactly to target right away","Inflation rises further by the size of the spike","Inflation falls below target to correct the spike","Expected inflation includes θ times last year's inflation. At u = uₙ, π = πᵉ, so part of the spike persists."],
-[9,"A negative demand shock hits and the policy rate is held fixed. Expectations are anchored. What happens to inflation?","It falls below target and stays there while the gap lasts","It falls below target and then keeps falling each year","It stays at target since expectations are anchored","It rises above target as output recovers by itself","A negative gap gives π < π̄ with anchored expectations. Acceleration of the fall needs deanchoring."],
-// Round 32
-[7,"Which change alters unemployment but leaves the equilibrium real wage unchanged?","A rise in z that shifts wage setting upward","A rise in m that shifts price setting downward","A fall in m that shifts price setting upward","A fall in u that moves along wage setting","The real wage is fixed by PS at 1/(1+m). Only a change in m moves it, while WS shifts change only u."],
-[8,"An energy shock raises uₙ. Actual unemployment then rises to exactly the new uₙ. What does the Phillips curve imply?","Inflation equals expected inflation, so no pressure","Inflation rises since the shock raised markups","Inflation falls because unemployment has gone up","Inflation accelerates since expectations adjust","π − πᵉ = −α(u − uₙ) = 0. The unemployment rise absorbs the cost shock, but at a high price in lost output."],
-[9,"Demand rises permanently. To avoid overheating, what must the policy rate become?","The new, higher natural rate of interest","The old natural rate of interest","A rate that rises each year without stopping","A rate that is lower so output can adjust","Higher demand shifts IS right, so a higher real rate is needed to hold Y = Yₙ. That is the new rₙ."],
-// Round 33
-[7,"Worker bargaining power rises and firms respond by raising prices. What is the real wage in the new equilibrium?","The same as before, since price setting fixes it","Higher, since workers have more bargaining power","Lower, since firms raise prices by more than wages","Higher, but only while unemployment is low","Price setting fixes W/P = 1/(1+m). Higher wage demands are undone by higher prices, and unemployment rises."],
-[8,"With θ = 1, which economy sees inflation fall fastest for the same unemployment gap?","The one with the larger α","The one with the smaller α","The one with the higher natural rate","The one with the lower markup","π − π₋₁ = −α(u − uₙ). A larger α means a given gap changes inflation by more each year."],
-[9,"The inflation target is raised and expectations fully adjust. What happens in the medium run?","Real rate unchanged and nominal rate higher","Real rate higher and nominal rate unchanged","Real rate lower and nominal rate higher","Both rates unchanged since output is at potential","i = rₙ + π̄. The real rate is set by real forces, so the higher target passes one-for-one into the nominal rate."],
-// Round 34
-[7,"The actual price level is above the level expected when wages were set. Where is unemployment relative to the natural rate?","Below the natural rate","Above the natural rate","At the natural rate","Cannot be determined from this","P/Pᵉ = (1+m)F(u,z). If P > Pᵉ, F must exceed 1/(1+m), which requires u below uₙ."],
-[8,"Under which expectations process does lowering inflation require unemployment above the natural rate?","One where θ is close to one","One where θ is close to zero","One where expectations equal the target","One where wages are fully indexed to the target","If θ is near one, expectations follow past inflation, so only a gap pushes inflation down. With anchoring, expectations fall at once."],
-[9,"Government spending rises and the central bank keeps output at potential. What happens to private investment?","It falls, since the real rate must rise","It rises, since higher spending raises income","It is unchanged, since output is unchanged","It rises, since the real rate must fall","Demand must stay at Yₙ. More G requires less private demand, which comes from a higher r reducing investment."],
-// Round 35
-[7,"The separation rate rises while the job-finding rate is unchanged. What happens to the unemployment rate and duration?","The rate rises and duration is unchanged","The rate rises and duration rises too","The rate is unchanged and duration rises","The rate rises and duration falls","More people enter unemployment, so the rate goes up. Duration depends only on the share leaving, which has not changed."],
-[8,"The cost of a key input falls, so markups over wages fall. What happens at unchanged u and πᵉ?","Inflation falls and the natural rate falls","Inflation rises and the natural rate falls","Inflation falls and the natural rate rises","Inflation is unchanged and the natural rate falls","A lower m reduces (m + z) and lowers uₙ. At the same u, we now have u > uₙ, so inflation drops below expected."],
-[9,"The central bank holds r below rₙ for years. What eventually happens to inflation?","It keeps rising once expectations deanchor","It stays at a higher but constant level","It returns to target as output adjusts","It falls since the real rate is low","A persistent positive gap raises inflation, and as expectations follow, inflation accelerates instead of settling."],
-// Round 36
-[7,"Under efficiency wage theory, why do firms raise wages when unemployment falls?","Quitting becomes more attractive, so pay must hold staff","Workers become more productive at a lower wage","Firms must follow the legal minimum wage upward","The reservation wage of workers falls at that time","With low unemployment, leaving is less risky. Firms pay more to cut turnover, not because productivity rises on its own."],
-[8,"Expected inflation rises under the original Phillips curve. What happens in the unemployment and inflation diagram?","The curve shifts upward","The economy moves along the curve","The curve shifts to the right","The curve becomes steeper","Changes in u move the economy along the curve. Changes in expected inflation, m, or z shift the curve."],
-[9,"Money growth rises by one point while rₙ falls by one point. What happens to the medium-run nominal rate?","It is unchanged","It rises by one point","It falls by one point","It rises by two points","i = rₙ + gₘ. One term rises and the other falls by the same amount, so the sum is unchanged."],
-// Round 37
-[7,"z falls, for example because benefits are cut. What happens to the natural rate and the real wage?","The natural rate falls and the real wage is unchanged","The natural rate falls and the real wage rises","The natural rate is unchanged and the real wage falls","The natural rate rises and the real wage is unchanged","WS shifts down along a flat PS line. Unemployment falls, while price setting still fixes W/P."],
-[8,"With θ = 1, which change shifts the curve linking unemployment to the change in inflation?","A rise in m or z, which moves uₙ","A rise in unemployment above the natural rate","A fall in inflation from last year to now","A rise in output of the whole economy","The curve is Δπ = −α(u − uₙ). Changes in u move along it; anything that moves uₙ shifts it sideways."],
-[9,"Why is observed inflation a noisy signal of the output gap?","It also reflects supply shocks and expectations","It is measured only once every few years","It depends only on the output gap at the time","It always moves opposite to unemployment","π depends on πᵉ and on m, not just on the gap. A rise from an energy shock can be mistaken for overheating."],
-// Round 38
-[7,"Competition in goods markets rises, so m falls. What happens to unemployment and real wages?","Natural rate falls and the real wage rises","Natural rate rises and the real wage rises","Natural rate falls and the real wage falls","Natural rate is unchanged and the real wage rises","PS shifts up, raising W/P. Along the downward-sloping WS curve, a higher real wage corresponds to lower unemployment."],
-[8,"Most contracts are indexed to actual inflation and m rises. How does inflation respond?","More strongly and more persistently than without indexation","Less strongly since wages respond right away","The same as without indexation since P is unchanged","Only through the natural rate of unemployment","Higher prices raise indexed wages within the year, which raises prices again. The shock gets amplified."],
-[9,"With anchored expectations, the bank wants to cool an overheated economy. Which curve does it shift?","The LM curve, moving it up","The IS curve, moving it left","The PC curve, moving it down","The IS and PC curves together","The policy rate sets the LM line. IS shifts only from spending or financial conditions, and PC from expectations or supply."],
-// Round 39
-[7,"The participation rate rises because more people find jobs and the unemployment rate is unchanged. What happens to the employment rate?","It rises","It falls","It is unchanged","It cannot be determined","Employment rises relative to the working-age population. A higher participation rate with the same u means more people are employed."],
-[8,"Prices fall and nominal wages cannot be cut. What happens to the real wage and unemployment?","The real wage rises and unemployment is higher","The real wage rises and unemployment is lower","The real wage is unchanged and unemployment rises","The real wage falls and unemployment is higher","W stays put while P falls, so W/P rises. Firms hire less, so unemployment ends up above what the Phillips curve predicts."],
-[9,"Expectations deanchor while output stays above potential. What happens to the PC curve?","It shifts up as expected inflation rises","It shifts down as expected inflation rises","It becomes flatter at the same position","It stays put and the economy moves along it","The PC is drawn for given πᵉ. If πᵉ rises, inflation is higher at every level of output, so the curve shifts up."],
-// Round 40
-[7,"At a given u, wage setters ask for a real wage above what price setting allows. What happens?","Firms raise prices and unemployment must adjust","Firms lower prices and unemployment must adjust","Workers accept a lower wage right away","The real wage rises permanently as asked","If WS exceeds PS, firms raise prices to restore their markup. The process ends only at uₙ."],
-[8,"Why does a higher θ make a given unemployment gap matter more over several years?","Effects on inflation build up through expectations","Effects on inflation disappear through expectations","α rises together with θ automatically","The natural rate of unemployment falls with θ","With a higher θ, last year's inflation is passed on into this year's expectations, so each gap's effect piles up."],
-[9,"Taxes fall at potential and the policy rate is held fixed. What results?","Output above potential and inflation above expectations","Output below potential and inflation below expectations","Output at potential and inflation unchanged","Output above potential and inflation below expectations","IS shifts right and r is unchanged, so Y rises above Yₙ. With Y > Yₙ, π exceeds πᵉ."],
-// Round 41
-[7,"Which change raises the equilibrium real wage?","A fall in the markup","A rise in unemployment benefits","A rise in unemployment itself","A rise in the expected price level","W/P = 1/(1+m). Only the markup moves it. Higher z raises unemployment but not the real wage, and Pᵉ cancels out."],
-[8,"Expectations are anchored to a higher target and u equals uₙ. What is inflation?","The new target, with no unemployment cost","The old target, until a recession occurs","Above the new target by a constant amount","Rising each year, since the target has risen","With πᵉ = π̄ and u = uₙ, π = π̄. If the target is credible, no gap is needed to reach it."],
-[9,"Why is fiscal expansion more powerful at the zero lower bound?","The central bank does not raise rates in response","The central bank must lower rates in response","Taxes have a larger effect on the risk premium","The multiplier is zero at any positive rate","Normally the central bank raises r to keep Y at Yₙ, offsetting the fiscal push. At the bound that offset is absent."],
-// Round 42
-[7,"Can the unemployment rate and the employment rate rise at the same time?","Yes, if participation rises enough","No, they must always move in opposite directions","Yes, but only if the labor force shrinks","No, since they must always sum to one","Newly active workers raise the labor force. If many are still searching and many find jobs, both ratios can rise."],
-[8,"Why would a scatter of inflation against unemployment show no clear relation when expected inflation keeps shifting?","Each period lies on a different shifted curve","Unemployment no longer affects wages in any way","The natural rate becomes equal to actual unemployment","Wage setters stop reacting to prices altogether","The relation holds at given πᵉ. If πᵉ drifts upward, points from different years lie on different curves."],
-[9,"The natural rate of interest falls while the policy rate is left unchanged. What results?","Output below potential and inflation below expectations","Output above potential and inflation above expectations","Output at potential and inflation unchanged","Output below potential and inflation above expectations","The policy rate is now above rₙ, so demand is too low. A negative gap implies π below πᵉ."],
-// Round 43
-[7,"Both workers and firms expect prices to double, and prices do double. What happens to the natural rate?","It is unchanged","It rises since wages are higher","It falls since the real wage is unchanged","It rises since prices are higher","W/P = F(u,z) = 1/(1+m) involves only real terms. Doubling W and P leaves everything real alone."],
-[8,"With θ = 1, unemployment stays above uₙ for many years. What happens to inflation?","It falls year after year, eventually turning negative","It falls once and then settles at a lower level","It rises since expectations are adjusting","It stays constant since expectations follow it","Δπ = −α(u − uₙ) < 0 every year, so inflation keeps falling and can turn into deflation."],
-[9,"Potential output rises while actual output is unchanged. What happens to the output gap and inflation?","Negative gap and downward pressure on inflation","Positive gap and upward pressure on inflation","No gap since actual output is unchanged","Negative gap and upward pressure on inflation","Y < Yₙ means a negative gap, so inflation falls below what was expected."],
-// Round 44
-[7,"Both m and z fall at the same time. What happens to the real wage and the natural rate?","Real wage rises and the natural rate falls","Real wage falls and the natural rate falls","Real wage rises and the natural rate rises","Real wage is unchanged and the natural rate falls","Lower m lifts PS and lower z lowers WS. Both effects reduce unemployment, and only m moves the real wage."],
-[8,"Which has the same effect on inflation, at given u and πᵉ, as a rise in the markup?","A rise in z, such as higher unemployment benefits","A rise in the unemployment rate","A fall in expected inflation","A fall in the weight θ","π = πᵉ + (m + z) − αu. Both m and z enter with the same sign and raise uₙ, so inflation rises."],
-[9,"A permanent rise in government spending changes which medium-run variable?","The natural rate of interest and output composition","Potential output and the natural rate of unemployment","The inflation target and the nominal rate","Real money balances and the output gap","Y = Yₙ, uₙ and π̄ are set elsewhere. Higher G means higher rₙ and lower private demand."],
-// Round 45
-[7,"How does the real wage behave along the WS curve compared with along the PS curve?","It falls with unemployment on WS and is constant on PS","It rises with unemployment on WS and is constant on PS","It is constant on WS and falls with unemployment on PS","It falls with unemployment on both curves","WS slopes down since bargaining power falls with u. PS is flat since the markup does not depend on unemployment."],
-[8,"θ falls from one to zero while u is below uₙ. What changes?","Inflation stops accelerating and stays above target","Inflation starts to fall back toward the target","Inflation accelerates faster than before","Inflation becomes equal to expected inflation","With θ = 0 the gap gives a constant excess α(uₙ − u) over the target, instead of a rising inflation rate."],
-[9,"A temporary rate cut is later fully reversed. What is the medium-run effect on output and unemployment?","None, since both return to their natural levels","Output stays higher and unemployment stays lower","Output stays higher but unemployment is unchanged","Output is lower and unemployment is higher","Neutrality: real variables return to Yₙ and uₙ. Temporary policy affects the path, not the medium-run position."],
-// Round 46
-[7,"The job-finding rate falls while the separation rate is unchanged. What happens to unemployment and its duration?","Both the unemployment rate and its duration rise","The unemployment rate rises but duration is unchanged","The unemployment rate is unchanged and duration rises","Both the unemployment rate and its duration fall","Fewer unemployed leave each month, so duration (the inverse of that share) rises. With the same inflow, the stock of unemployed builds up."],
-[8,"With θ = 1, what pins down the level of inflation when u equals uₙ?","Nothing, since it stays wherever past inflation left it","The inflation target set by the central bank","The weight on expectations in the Phillips curve","The natural rate of unemployment itself","Δπ = 0 at u = uₙ, so inflation is history-dependent. The target π̄ drops out when θ = 1."],
-[9,"A supply shock raises m. Starting from medium-run equilibrium, what happens to potential output and the natural rate of interest?","Potential output falls and the natural rate rises","Potential output falls and the natural rate falls","Potential output rises and the natural rate rises","Potential output rises and the natural rate falls","Higher m raises uₙ, so Yₙ falls. Demand at the old rate then exceeds the lower Yₙ, so a higher r is needed to cut demand."],
-// Round 47
-[7,"Employment protection reduces both separations and hires. What happens to the unemployment rate?","The effect is unclear since entry and exit both fall","It falls since fewer workers are laid off","It rises since fewer workers are hired","It is unchanged since flows are equal","Fewer people enter unemployment, but those who are unemployed stay longer. The two effects offset, so the net effect on the rate is ambiguous."],
-[8,"With θ between 0 and 1 and u = uₙ, inflation starts above target. What happens over time?","It converges gradually toward the target","It jumps to the target next year","It stays constant above the target","It keeps rising away from the target","πᵉ = (1−θ)π̄ + θπ₋₁ and π = πᵉ at uₙ, so each year closes part of the gap. With θ = 1 there is no closing."],
-[9,"A supply shock raises m and the central bank holds the policy rate at the old rₙ. What results?","Output above new potential and inflation above target","Output below new potential and inflation below target","Output at new potential and inflation at target","Output below new potential and inflation above target","Yₙ falls but demand is unchanged at the old r. So Y > Yₙ, a positive gap, and inflation rises. This is the cost of ignoring the shock."],
-// Round 48
-[7,"As jobs open up, discouraged workers return to the labor force and find work. What happens to the two rates?","Both rise, since workers re-enter","Both fall, since workers find jobs","Unemployment falls and employment rises","Unemployment rises and employment is unchanged","Discouraged workers are not counted as unemployed. When they re-enter and some are still searching, measured unemployment rises along with employment."],
-[8,"Both θ and λ change. Which variable is affected by neither of them?","The natural rate of unemployment","The inflation rate in the short run","The change in inflation in the short run","The expected inflation in the next year","uₙ = (m + z)/α. Expectations (θ) and indexation (λ) change how inflation responds, not where the natural rate sits."],
-[9,"A supply shock raises m, but the shock is short-lived. Which curve shifts in the IS-LM-PC diagram?","The PC curve moves, but LM moves only if it lasts","The LM curve moves, but PC does not move","The IS curve moves, but PC does not move","The PC and LM curves always move equally","The shock raises inflation at a given output. The natural rate of interest rises only if the shock lasts, so the LM curve moves only then."],
-// Round 49
-[7,"Two economies have the same markup but different unemployment benefits. How do they compare?","Same real wage, but higher unemployment with more generous benefits","Higher real wage and higher unemployment with generous benefits","Same real wage and the same unemployment rate","Lower real wage and higher unemployment with generous benefits","PS fixes the real wage at 1/(1+m). A higher z shifts WS up and raises unemployment only."],
-[8,"With θ = 0 and some wage indexation (λ > 0), the unemployment rate stays below uₙ. How is inflation compared with no indexation?","Higher, but still at a constant level above target","The same, since θ = 0 removes any role for λ","Higher and rising each year without limit","Lower, since indexation anchors wages to prices","π − π̄ = [α/(1−λ)](uₙ − u). Indexation magnifies the effect but with θ = 0 it is a level effect, not acceleration."],
-[9,"Taxes rise. In the short run, why does consumption fall by more than in the medium run?","Output also falls in the short run, reducing income","Interest rates rise in the short run, raising saving","Investment rises in the short run, crowding out consumption","The deficit is larger in the short run than later","C depends on Y − T. In the short run Y falls as well as T rising. In the medium run Y returns to Yₙ."],
-// Round 50
-[7,"Two economies have the same benefits but different markups. How do they compare?","The one with the lower markup has a higher real wage and lower unemployment","The one with the lower markup has a higher real wage and higher unemployment","The one with the lower markup has the same real wage and lower unemployment","The one with the lower markup has a lower real wage and lower unemployment","PS rises when m falls. Along the same downward-sloping WS curve, a higher real wage means lower unemployment."],
-[8,"After 2 years with θ = 1 and a constant gap of u below uₙ, how does inflation compare with year one?","It has risen twice as much","It has risen by the same amount","It has risen four times as much","It has risen by half as much","Δπ = α(uₙ − u) every year, so inflation climbs by equal steps. Cumulative change is proportional to the number of years."],
-[9,"Taxes rise at potential. Why can the central bank not restore Yₙ if the needed real rate is below the floor set by expected deflation?","The nominal rate cannot go below zero","The real rate must exceed the nominal rate","Higher taxes raise the natural rate of interest","Output cannot fall below potential in the short run","r = i − πᵉ ≥ −πᵉ. If rₙ is below −πᵉ the target cannot be reached, so output stays low and deflation can spiral."],
-// Round 51
-[7,"The actual price level turns out below the expected one after wages are set. Where is unemployment relative to the natural rate?","Above the natural rate","Below the natural rate","At the natural rate","Below, but only if wages are flexible","P/Pᵉ = (1+m)F(u,z). If P < Pᵉ, F is below 1/(1+m), which needs unemployment above uₙ."],
-[8,"A bank thinks uₙ is 5% but it is truly 4%, and it holds actual u at 5%. What happens to inflation?","It falls below expected inflation","It rises above expected inflation","It stays equal to expected inflation","It rises only if expectations de-anchor","u is above the true uₙ, so π − πᵉ = −α(u − uₙ) < 0. Mismeasuring uₙ leads to unintended disinflation."],
-[9,"A consolidation raises taxes and the central bank cuts r. What happens to the deficit?","It falls, since higher T and output at Yₙ lift tax revenue","It rises, since lower r raises government borrowing","It is unchanged, since output is unchanged","It rises, since consumption falls with higher taxes","In the medium run Y = Yₙ, so a higher T means higher revenue. Private saving falls and public saving rises while investment is higher."],
-// Round 52
-[7,"At u above uₙ, what do wage setters ask for relative to what price setting delivers?","A real wage below what price setting implies, so inflation falls","A real wage above what price setting implies, so inflation rises","The exact real wage that price setting implies","A nominal wage that must rise with expected prices","F(u,z) < 1/(1+m) when u > uₙ. Wage demands are weak, so prices and wages grow more slowly than expected."],
-[8,"Inflation is above expected, and the economy had u < uₙ. Which description is accurate?","It is consistent with a gap of u below uₙ","It requires that expected inflation has fallen","It is possible only if θ equals one","It is possible only if m has fallen","π − πᵉ = −α(u − uₙ) > 0 whenever u < uₙ. No condition on θ is needed for this statement."],
-[9,"The central bank chooses between waiting and acting. Which new fact strengthens the case for acting quickly?","Longer-term expectations begin to follow past inflation","The estimate of the natural rate becomes more uncertain","Monetary policy lags turn out to be longer than thought","The size of the output gap is revised down","Uncertainty argues for going slowly. Signs that expectations are deanchoring argue for acting before inflation starts accelerating."],
-// Round 53
-[7,"Workers expect higher prices and set higher nominal wages. What do firms with market power do?","Raise prices, which validates the higher expectations","Hold prices since the markup is fixed in real terms","Lower prices to protect their sales volume","Raise prices only if unemployment is above natural","P = (1+m)W. Higher W passes straight through to P, so expected prices become actual prices."],
-[8,"The bank thinks uₙ is 4% but it is truly 5%, and holds actual u at 4%. What happens with θ = 1?","Inflation rises and keeps accelerating","Inflation falls and keeps declining","Inflation rises once and then stabilizes","Inflation stays unchanged since u is steady","u is below the true uₙ, so Δπ > 0 each year. The mistake is costly because of accumulation."],
-[9,"A supply shock raises m. What happens to the medium-run real money supply M/P?","It falls, so prices must rise relative to M","It rises, so prices must fall relative to M","It is unchanged since real money is constant","It rises, since the natural rate rises","M/P = Yₙ L(rₙ + π̄). Yₙ falls and rₙ rises, so money demand falls. With M fixed, P must adjust upward."],
-// Round 54
-[7,"Participation rate is unchanged and the employment rate falls. What happened to the unemployment rate?","It rose","It fell","It stayed unchanged","It cannot be determined","Employment rate = participation × (1 − u). With participation fixed, a lower employment rate needs a higher u."],
-[8,"What is the cost of an unexpected supply shock under an accommodative policy that keeps u at the old uₙ?","Inflation stays above expected inflation until m returns","Unemployment rises above the old natural rate","Inflation falls below the target during the shock","Output falls until potential output is restored","The new uₙ is higher, so u < uₙ and π > πᵉ. The bank avoids a recession but accepts higher inflation, and with θ > 0 it lingers."],
-[9,"What does fiscal consolidation do to investment in the short run and in the medium run?","Falls in the short run and rises in the medium run","Rises in the short run and falls in the medium run","Falls in both the short run and the medium run","Rises in both the short run and the medium run","In the short run, Y falls so investment falls. In the medium run Y returns to Yₙ and the lower rₙ raises investment."],
-// Round 55
-[7,"The unemployment rate falls and the employment rate also falls. What is the most likely explanation?","The participation rate fell","The labor force grew","Separations rose sharply","Hires rose sharply","If people leave the labor force, U/L can drop while N/pop drops too. Both can happen only when participation falls."],
-[8,"A cost shock raises uₙ. Which statement describes the central bank's unavoidable trade-off?","Inflation above expected, or unemployment above the old natural rate","Inflation below expected, or unemployment below the old natural rate","Inflation above expected, and unemployment below the new natural rate","Output above potential, and unemployment above natural","Absorbing the shock means higher unemployment. Keeping u low means higher inflation. Some combination of both costs is unavoidable."],
-[9,"Fiscal consolidation, with the nominal rate already at zero and expected deflation, has what effect?","Output keeps falling and deflation may spiral","Output returns to potential after a delay","Output rises as the real rate falls","Output falls once and then stabilizes","The bank cannot cut r to offset the IS shift. Deflation raises the real rate, which lowers output and creates more deflation."],
-// Round 56
-[7,"Participation and the unemployment rate both rise. What happens to the employment rate?","It could rise, fall, or stay the same","It must rise since participation rises","It must fall since unemployment rises","It must stay the same","Employment rate = participation × (1 − u). A higher participation and a lower 1 − u pull in opposite directions."],
-[8,"Under θ = 0, unemployment stays above uₙ forever. What is the path of inflation?","A constant level below the target","A level falling by a constant amount each year","A level that returns to the target soon","A level that equals the natural rate","π − π̄ = −α(u − uₙ) is negative but constant. Falling every year would require θ = 1."],
-[9,"A supply shock raises rₙ and money growth is unchanged. What happens to the medium-run nominal interest rate?","It rises, since it equals rₙ plus money growth","It is unchanged since money growth is unchanged","It falls since potential output is lower","It rises only if inflation rises as well","i = rₙ + gₘ. The shock raises rₙ, so the nominal rate rises even though inflation is unchanged."],
-// Round 57
-[7,"Why do unemployment and its average duration tend to rise together in a recession?","Fewer unemployed leave each month and more enter","More unemployed leave each month and fewer enter","Both depend on the participation rate directly","Both depend on the natural rate of unemployment","A lower exit share lengthens duration, and the build-up of workers raises the stock. Both come from weaker hiring."],
-[8,"Higher wage indexation increases how strongly unemployment affects inflation. What does this imply for disinflation?","A smaller unemployment gap lowers inflation by as much","A larger unemployment gap is needed for the same fall","The same gap lowers inflation more slowly","Disinflation becomes impossible without deflation","Under θ = 1 and indexation, Δπ = −[α/(1−λ)](u − uₙ). A given gap cuts inflation by more, so less slack is needed."],
-[9,"How can the central bank break a deflation spiral where it cannot cut the nominal rate?","Raise expected inflation so the real rate falls","Raise the policy rate to attract savings","Lower potential output to close the gap","Raise taxes to cut the deficit further","r = i − πᵉ. With i stuck at zero, higher πᵉ lowers r. A credible commitment to higher inflation can do this."],
-// Round 58
-[7,"Low unemployment increases workers' bargaining power. Why does the equilibrium real wage not rise?","Firms raise prices to restore their markup","Workers settle for a lower real wage anyway","Productivity falls as unemployment falls","The expected price level rises","PS is flat at 1/(1+m). Higher nominal wage demands are passed on into prices, leaving the real wage unchanged."],
-[8,"Why might a constant excess inflation under θ near zero eventually turn into acceleration?","Persistent inflation raises θ over time","Persistent inflation raises the natural rate","Persistent inflation lowers the markup","Persistent inflation lowers the weight on the target","When inflation stays high, people extrapolate from the past. θ drifts toward one, and the level effect becomes an acceleration."],
-[9,"A central bank tightens policy while an oil shock hits at the same time. Which two curves shift?","LM shifts up from the tightening and PC shifts up from the shock","IS shifts left from the tightening and PC shifts up from the shock","LM shifts up from the tightening and IS shifts right from the shock","PC shifts down from the tightening and LM shifts up from the shock","The policy rate sets the LM line. An oil shock raises m, shifting the PC up at each level of output."],
-// Round 59
-[7,"A rise in z lifts unemployment. What happens to the markup m and the PS line?","Neither changes, since z only enters wage setting","The markup falls and PS shifts up","The markup rises and PS shifts down","The markup is unchanged but PS shifts down","z shifts WS. The markup is a pricing decision, so PS stays where it is."],
-[8,"A rise in z leaves actual unemployment unchanged and θ = 1. What happens to inflation?","It accelerates each year as u falls below the new uₙ","It rises once and then stays at the higher level","It falls since higher benefits reduce wage demands","It is unchanged since unemployment is unchanged","Higher z raises uₙ, so u < uₙ. With θ = 1, Δπ = −α(u − uₙ) > 0 every year while the gap lasts."],
-[9,"A central bank is considering how fast to act. Which pairing of ideas is correct?","Uncertainty about uₙ suggests going slowly and deanchoring risk suggests going quickly","Uncertainty about uₙ suggests going quickly and deanchoring risk suggests going slowly","Credibility suggests going quickly and lags suggest going slowly","Lags suggest going quickly and credibility suggests going slowly","This is the core dilemma. Slower moves allow learning about potential, but time above target risks deanchoring."],
-// Round 60
-[7,"Why is the real wage unaffected by how strongly workers bargain, though unemployment is?","Price setting fixes the real wage and bargaining shifts only WS","Wage setting fixes the real wage and price setting shifts only u","The real wage depends on productivity and not on markups","The real wage depends on expectations and not on markups","Stronger bargaining moves WS up and the economy slides along a flat PS line, so only unemployment changes."],
-[8,"A fall in α, with m and z unchanged, has what combined effect?","The natural rate rises and inflation responds less to unemployment","The natural rate falls and inflation responds more to unemployment","The natural rate rises and inflation responds more to unemployment","The natural rate is unchanged and inflation responds less to unemployment","uₙ = (m + z)/α rises when α falls. A smaller α also means a given gap changes inflation by less."],
-[9,"A temporary supply shock raises inflation while expectations stay anchored and θ is low. How do effects of the shock fade?","Inflation returns to target as m returns, with no gap needed","Inflation returns to target only after a recession","Inflation stays high since the price level has risen","Inflation falls below target to offset the earlier rise","With πᵉ anchored at π̄ and u = uₙ again, inflation equals the target. Persistence arises only when θ is high."],
-// Round 61
-[7,"Both the separation rate and the job-finding rate double. What happens to the unemployment rate?","It is roughly unchanged, but duration is halved","It doubles, since twice as many workers enter unemployment","It is halved, since twice as many workers leave it","It is roughly unchanged, and so is the duration","Steady-state u depends on the ratio of inflow to outflow rates, which is unchanged. Duration is the inverse of the exit share, so it halves."],
-[8,"A recession keeps unemployment above uₙ for two years with θ = 1, after which u returns to uₙ. What happens to inflation afterwards?","It stays permanently lower than before the recession","It returns to its earlier level once u = uₙ","It keeps falling as long as expectations adjust","It rises above its earlier level to compensate","Inflation fell in each year of the gap. At u = uₙ, Δπ = 0, so the lower level persists."],
-[9,"The policy real rate is held above rₙ. What happens to output and to inflation relative to expected inflation?","Output falls below potential and inflation falls below expected","Output rises above potential and inflation rises above expected","Output falls below potential and inflation rises above expected","Output stays at potential but inflation falls below expected","r > rₙ lowers demand, so Y < Yₙ. A negative gap gives π < πᵉ."],
-// Round 62
-[7,"Group A has a higher separation rate than group B but the same job-finding rate. Which holds?","A has higher unemployment but the same duration of spells","A has higher unemployment and a longer duration of spells","A has the same unemployment but a shorter duration of spells","A has lower unemployment but the same duration of spells","More entries raise the stock of unemployed, but duration depends only on the share leaving, which is the same."],
-[8,"Actual and natural unemployment both fall by one point. What happens to inflation relative to expected inflation?","Nothing, since u − uₙ is unchanged","It rises, since actual unemployment fell","It falls, since the natural rate fell","It rises, since both fell together","π − πᵉ = −α(u − uₙ). Only the gap enters, so moving both equally leaves it alone."],
-[9,"IS shifts left because of a fall in confidence while the central bank cuts the policy rate enough to offset it. What happens to output?","It stays at its original level","It falls, since IS shifted left","It rises, since the rate cut is larger","It falls but only in the short run","Lower demand at each rate is exactly matched by a lower rate raising investment. This is a fall in rₙ."],
-// Round 63
-[7,"Average unemployment spells are short, with a low unemployment rate. How does the share of people who experience unemployment in a year compare with the rate?","It is much larger than the rate","It is about equal to the rate","It is much smaller than the rate","It equals the participation rate","Many different people pass through unemployment briefly. The rate at a point in time understates how many are affected over a year."],
-[8,"The (u, inflation) curve is estimated. A rise in z shifts uₙ. Which statement about the curve is correct?","The curve shifts sideways but its slope α is unchanged","The curve shifts sideways and its slope becomes flatter","The curve is unchanged since z affects only wages","The curve rotates around the old natural rate","uₙ = (m + z)/α moves, but α governs the slope. A change in z moves the point where π = πᵉ."],
-[9,"The risk premium x falls permanently while the economy is at potential. What happens to rₙ and to the real borrowing rate?","rₙ rises and the borrowing rate is unchanged","rₙ falls and the borrowing rate is unchanged","rₙ rises and the borrowing rate rises too","rₙ is unchanged and the borrowing rate falls","Demand depends on r + x, which must stay at its old level for Y = Yₙ. A lower x means a higher r."],
-// Round 64
-[7,"The labor force grows but employment is unchanged. What happens to the unemployment rate and to the employment rate?","The unemployment rate rises and the employment rate is unchanged","Both rates rise since the labor force is larger","The unemployment rate is unchanged and the employment rate falls","Both rates are unchanged since employment is the same","New entrants are unemployed, raising U/L. N and the working-age population are unchanged, so N/pop is too."],
-[8,"Under θ = 1, the gap is half as large as before. How long is needed to cut inflation by the same amount?","Twice as long","The same amount of time","Half as long","Four times as long","Δπ = −α(u − uₙ) each year. With half the gap, each step is half as big."],
-[9,"Potential output rises because productivity improves. What happens to rₙ?","It falls, since demand rises by less than potential","It rises, since demand rises by more than potential","It is unchanged since potential does not enter demand","It rises since higher output raises money demand","Higher Yₙ raises demand by less than one-for-one, so demand falls short of Yₙ at the old rate. A lower r is needed."],
-// Round 65
-[7,"As unemployment rises, wages fall. Why do wages not fall all the way to the reservation wage?","Firms and workers still have wage-setting reasons to pay above it","Unemployment benefits equal the reservation wage in equilibrium","Firms cannot lower wages once they have been set","The reservation wage rises along with unemployment","Bargaining power and efficiency wage motives keep pay above the reservation wage even when unemployment is high."],
-[8,"Why is the positive relation between π − πᵉ and output not in conflict with the negative relation with u?","Higher output corresponds to lower unemployment","Higher output corresponds to higher unemployment","Output and unemployment are unrelated","Inflation depends on output and not on unemployment","Y − Yₙ = −L(u − uₙ). Output above potential means unemployment below natural, so the signs are consistent."],
-[9,"The central bank raises the nominal rate by 2 points and expected inflation also rises by 2 points. What happens to policy stance?","It is unchanged since the real rate is unchanged","It is tighter since the nominal rate rose","It is looser since inflation is higher","It is tighter since the real rate rose","r = i − πᵉ. If both rise equally, r is unchanged, so demand is unchanged."],
-// Round 66
-[7,"Low unemployment raises wages, firms raise prices by their markup. What is the net effect on the real wage and on inflation?","Real wage unchanged and inflation higher","Real wage higher and inflation unchanged","Real wage higher and inflation higher","Real wage unchanged and inflation unchanged","P = (1+m)W, so the real wage is unchanged. But the wage and price rises are inflation."],
-[8,"Inflation is high while unemployment is near the natural rate. What is the most likely explanation?","Higher m or higher expected inflation, not tight labor markets","A very tight labor market with a large output gap","Falling expectations and a large negative output gap","A natural rate that is far above actual unemployment","With u ≈ uₙ, the gap term is small. Inflation then reflects πᵉ or the cost-side terms m and z."],
-[9,"Policy rate is held fixed while expectations deanchor and expected inflation rises. What happens to the real rate and output?","The real rate falls and output rises, which feeds more inflation","The real rate rises and output falls","The real rate is unchanged and so is output","The real rate falls and output falls","r = i − πᵉ falls when πᵉ rises, so demand rises. This is why deanchoring is self-reinforcing."],
-// Round 67
-[7,"A deep recession leads many workers to stop searching. What is true about the unemployment rate and labor market slack?","The rate understates slack","The rate overstates slack","The rate measures slack exactly","The rate is unaffected by search behavior","Discouraged workers are outside the labor force, so they are not counted as unemployed even though they want jobs."],
-[8,"Inflation has become high and variable. What happens to λ and to the slope of the Phillips curve?","λ rises and the slope increases","λ rises and the slope decreases","λ falls and the slope increases","λ falls and the slope decreases","Contracts shorten and indexation spreads. With larger λ, α/(1−λ) is larger."],
-[9,"A fiscal expansion occurs while the central bank tightens enough to keep output at potential. What happens to the composition of demand?","Government spending rises and investment falls","Government spending rises and investment rises","Government spending rises and consumption rises","Government spending falls and investment rises","Y must remain Yₙ. A higher r reduces investment to make room for G."],
-// Round 68
-[7,"Prices turn out lower than expected. Where is the real wage relative to what wage setters intended?","Above it, which tends to raise unemployment","Below it, which tends to lower unemployment","Equal to it, since W/P is set by markup","Above it, which tends to lower unemployment","W was set with Pᵉ. A lower P means W/P is higher than intended, so firms hire less and u ends above uₙ."],
-[8,"The (Y, inflation) curve has a stable slope. A permanent rise in m has what effect?","The curve shifts up at every level of output","The curve shifts down at every level of output","The curve rotates and becomes steeper","The curve is unchanged and potential output rises","Higher m raises uₙ and lowers Yₙ. At a given Y, π − πᵉ is higher, so the PC shifts up."],
-[9,"A tax cut occurs at potential. How do the short-run and medium-run effects on output and investment differ?","Output rises then returns to Yₙ, and investment ends lower","Output rises and stays higher, and investment ends higher","Output rises then returns to Yₙ, and investment ends higher","Output is unchanged throughout and investment rises","The bank raises r to restore Yₙ. Higher consumption is offset by lower investment from the higher rate."],
-// Round 69
-[7,"Unemployment stays high for many years. Which explanation does not involve a shortage of demand?","The natural rate has risen because z or m increased","Output is below potential for a long time","Real interest rates are too high","Expectations of prices have been too low","uₙ = f(m, z). If either increased, high unemployment can be consistent with output at potential."],
-[8,"With θ = 1, a positive output gap of constant size persists. What is the path of inflation?","It rises by the same amount each year","It jumps once and then stays constant","It rises by more each year than the last","It falls each year by the same amount","Δπ = (α/L)(Y − Yₙ). A constant gap gives a constant change, hence a linear rise in inflation."],
-[9,"A confidence shock lowers demand when the nominal rate is already zero. How does this differ from a confidence shock in normal times?","The bank cannot cut r, so output falls and deflation can spiral","The bank must raise r, so output falls even more","The bank can cut r, so the result is the same","The shock raises the natural rate of interest instead","With i at zero, a lower rₙ cannot be matched. Deflation raises the real rate and the fall in output feeds on itself."],
-// Round 70
-[7,"The minimum wage rises with no change in the markup. What happens to the equilibrium average real wage and to unemployment?","Real wage unchanged and unemployment higher","Real wage higher and unemployment unchanged","Real wage higher and unemployment higher","Real wage lower and unemployment higher","The change shifts WS up. PS fixes W/P, so the equilibrium moves to higher unemployment."],
-[8,"A negative demand shock and a fall in m hit together. What happens to inflation, relative to expected inflation?","It falls, since both push down","It rises, since the shocks offset","It is unchanged since the shocks offset","It rises since lower m lifts the natural rate","A negative gap lowers inflation, and a lower m reduces costs. Both work in the same direction."],
-[9,"A central bank wrongly believes potential output is higher than its true level. What happens if it sets policy to close the perceived gap?","Output goes above true potential and inflation rises","Output goes below true potential and inflation falls","Output stays at true potential and inflation is stable","Output goes above true potential and inflation falls","Believing the gap is negative, the bank cuts r too far. True output then exceeds the true potential."],
-// Round 71
-[7,"The employment rate stays constant while the unemployment rate rises. What must have happened to participation?","It rose","It fell","It was unchanged","It cannot be determined","Employment rate = participation × (1 − u). A lower 1 − u needs a higher participation rate to offset it."],
-[8,"Wage indexation affects the Phillips curve. Which statement about the equilibrium real wage is correct?","Indexation changes dynamics but not the real wage fixed by markups","Indexation raises the real wage fixed by markups","Indexation lowers the real wage fixed by markups","Indexation sets the real wage to zero growth","Price setting still gives W/P = 1/(1+m). Indexation changes how fast prices and wages chase each other, not the long-run real wage."],
-[9,"An output rise and an inflation fall are observed together. Which shock is the likely cause?","A favorable supply shock","A positive demand shock","A negative demand shock","A rise in the inflation target","Demand shocks move output and inflation in the same direction. Supply shocks move them in opposite directions."],
-// Round 72
-[7,"Why does the unemployment rate return to the natural rate in the medium run?","Expectations are not systematically wrong, so P = Pᵉ","Firms eventually stop using markup pricing","Workers always accept their reservation wage","Hires and separations become equal at zero","If P ≠ Pᵉ systematically, wage setters would revise expectations. In the medium run, P = Pᵉ and u = uₙ."],
-[8,"How can high inflation and high unemployment coexist without contradicting the model?","The natural rate or expected inflation has risen","The output gap is large and positive","The Phillips curve has an infinite slope","The labor force has stopped growing","π = πᵉ + (m + z) − αu. A rise in m, z, or πᵉ can lift inflation even when u is high."],
-[9,"What does it mean if the policy rate stays the same while rₙ rises?","Policy has become more expansionary and demand rises","Policy has become more contractionary and demand falls","Policy is unchanged since r is unchanged","Policy has become expansionary and demand falls","Relative to the neutral rate, a given r is lower. Demand exceeds Yₙ and inflation pressure follows."],
-// Round 73
-[7,"Workers expect prices to be lower than they turn out to be. What does this do to the real wage and unemployment?","The real wage ends lower than intended and u falls below uₙ","The real wage ends higher than intended and u rises above uₙ","The real wage ends lower than intended and u rises above uₙ","The real wage is unchanged and u equals uₙ","P > Pᵉ lowers W/P below intended. Firms hire more, so u < uₙ."],
-[8,"The inflation target is raised under θ = 0 with u = uₙ. How does the (u, inflation) curve change?","It shifts up by the amount of the increase","It shifts right by the amount of the increase","It becomes steeper by that amount","It does not change","πᵉ = π̄, so a higher target raises inflation at every u by that amount."],
-[9,"A tightening moves the economy along the PC curve. What does not shift?","The PC curve, since m and πᵉ are unchanged","The LM curve, since the policy rate is unchanged","The IS curve, since it moves left","The natural rate of interest, since r is higher","Policy works through demand and output. The PC shifts only with changes in πᵉ, m, or z."],
-// Round 74
-[7,"Separations fall by 10% while the job-finding rate falls by 30%. What happens to the unemployment rate?","It rises","It falls","It is unchanged","It is ambiguous","Inflow drops modestly but outflow drops a lot, so the stock of unemployed builds up."],
-[8,"Why is the Phillips curve not a menu of policy options?","Using it changes expectations and shifts the curve","The slope of the curve changes with every policy","The curve exists only when the natural rate is zero","Inflation depends on unemployment benefits alone","Persistent attempts to exploit the trade-off raise θ and shift the relation, so the gain disappears."],
-[9,"A consolidation hits while an oil shock raises m. What happens to output and inflation?","Output falls and inflation is pushed up by the cost shock","Output rises and inflation falls from lower taxes","Output falls and inflation falls from both shocks","Output rises and inflation rises since both lower potential","Higher taxes lower demand. The oil shock raises uₙ and shifts the PC up, so stagflation is possible."],
-// Round 75
-[7,"Two labor markets both have 4% unemployment, but spells last one month in the first and six months in the second. Which is true?","The first has far larger flows in and out of unemployment","The second has far larger flows in and out of unemployment","Both have the same flows since the rate is the same","The first has a higher natural rate of unemployment","With the same stock, short spells mean a large share of the unemployed leaves each month. That is an active market."],
-[8,"With θ = 1 and a constant unemployment gap, α doubles. What happens to the cumulative change in inflation after three years?","It doubles","It stays the same","It is halved","It triples","Δπ = −α(u − uₙ) each year. A larger α scales each annual step, so the cumulative change scales with it."],
-[9,"Why can the same policy rate be tight in one period and loose in another?","The natural rate of interest has changed","The inflation target has been changed","The nominal rate is measured differently","The IS curve always has the same slope","Stance depends on r relative to rₙ. Shocks to demand or potential move rₙ even if r stays the same."],
-// Round 76
-[7,"Which change lowers the equilibrium real wage without changing unemployment?","None of the above","A rise in the markup over marginal cost","A rise in z from more generous benefits","A fall in the expected price level","PS fixes W/P = 1/(1+m). A higher m lowers it but also raises uₙ. A higher z changes only uₙ, and Pᵉ cancels out of real terms."],
-[8,"With θ = 0, which change moves the economy along the (u, π) curve rather than shifting it?","None of the above","A rise in the markup over wages","A rise in the inflation target","A rise in z from higher benefits","Only a change in u moves the economy along the curve. A change in m, z, or the target shifts it."],
-[9,"With anchored expectations, which of these shifts the PC curve?","None of the above","A cut in the policy rate","A rise in taxes","A fall in consumer confidence","These all move demand and output, so the economy moves along PC. PC shifts with m, z, or expected inflation."],
-// Round 77
-[7,"Unemployment falls from 6% to 5% with participation unchanged. What happens to the employment rate?","It rises, since 1 − u rises with participation fixed","It falls, since fewer people are counted as searching","It is unchanged, since only the labor force matters","None of the above","Employment rate = participation × (1 − u). With participation fixed, a lower u raises it."],
-[8,"The target rises by 2 points and θ = 0.5, with u = uₙ. How much does inflation rise in the first year?","By one point, half the increase in the target","By two points, the full increase in the target","By zero points, since expectations track the past","By four points, since θ doubles the increase","πᵉ = (1−θ)π̄ + θπ₋₁. Only the (1−θ) share of the new target is passed into expectations at once."],
-[9,"The inflation target is raised permanently. What happens to real money M/P in the medium run?","It falls, since the nominal rate rises and money demand falls","It rises, since higher inflation raises demand for money","It is unchanged, since real variables are neutral to policy","It falls, since potential output has fallen as well","M/P = Yₙ L(rₙ + π̄). Neutrality covers Y, u and r, not real money, which depends on the nominal rate."],
-// Round 78
-[7,"Expected prices rise 10% while unemployment also rises. What happens to the nominal wage?","It rises by less than 10%, or could even fall","It rises by exactly 10%, matching the expected prices","It rises by more than 10% as workers catch up","It falls by exactly the amount unemployment rose","W = Pᵉ F(u,z). Pᵉ adds 10%, but a lower F from higher u subtracts from it."],
-[8,"Half of all contracts are fully indexed and θ = 1. How does the slope of Δπ on the unemployment gap compare with no indexation?","It is twice as large, since α/(1−λ) with λ = 0.5","It is half as large, since only half respond","It is unchanged, since indexation affects only levels","It is zero, since indexed wages never respond","The slope is α/(1−λ), which doubles when λ = 0.5."],
-[9,"A permanent tax rise lowers rₙ. What happens to real money M/P in the medium run?","It rises, since the lower nominal rate raises money demand","It falls, since output is lower in the medium run","None of the above","It is unchanged, since Y returns to Yₙ in the end","i = rₙ + π̄ falls, so L(i) rises. With Yₙ unchanged, real money demand rises."],
-// Round 79
-[7,"Unemployment is falling while separations are rising. Which explanation is consistent?","More workers are quitting to take better jobs","More workers are being laid off than before","Fewer workers are leaving the labor force","Fewer firms are posting new vacancies","Quits rise when jobs are easy to find. Those separations flow into new jobs, so unemployment can still fall."],
-[8,"Which change raises inflation at a given u and πᵉ?","None of the above","A fall in the markup m","A fall in z","A rise in α","π = πᵉ + (m + z) − αu. Falling m or z lowers π, and a larger α subtracts more at positive u."],
-[9,"A positive output gap coexists with inflation below target. What does this imply about expected inflation?","Expected inflation has fallen below the target","Expected inflation is anchored at the target","Expected inflation has risen above the target","Expected inflation equals last year's inflation","π > πᵉ whenever Y > Yₙ. If π is also below target, πᵉ must be even lower."],
-// Round 80
-[7,"Which allows unemployment to stay below the natural rate for a while?","Prices turning out higher than workers expected","A permanent rise in the markup of firms","A permanent rise in unemployment benefits","None of the above","If P > Pᵉ, real wages end below what was intended and firms hire more. Changes in m or z move uₙ itself."],
-[8,"With θ = 1, actual unemployment is constant but uₙ falls. What happens to the change in inflation?","It falls, since u − uₙ rises","It rises, since uₙ is lower now","It is unchanged, since u is constant","It rises, since expectations adjust","Δπ = −α(u − uₙ). A lower uₙ makes the gap larger, so the change in inflation is more negative."],
-[9,"Why does a higher inflation target reduce the risk of hitting the zero lower bound?","Normal-times nominal rates are higher, leaving room to cut","Normal-times real rates are higher, leaving room to cut","The natural rate rises by the increase in the target","Potential output is higher, so recessions are shallower","i = rₙ + π̄. A higher target lifts i, so a central bank can cut further before reaching zero."],
-// Round 81
-[7,"Why can unemployment not stay below the natural rate indefinitely?","Wage demands exceed what price setting allows, raising prices","Firms stop hiring once unemployment is below uₙ","The reservation wage rises as unemployment falls","Workers leave the labor force as wages rise","If u < uₙ, wage setters ask for more than PS permits. Firms raise prices, which sets off inflation."],
-[8,"With θ = 1, unemployment is constant and inflation keeps accelerating. What does this imply?","The natural rate has risen above actual unemployment","The natural rate is below actual unemployment","The weight θ has fallen below one","Expected inflation is anchored to the target","Δπ > 0 requires u < uₙ. With u constant, uₙ must have risen."],
-[9,"Which variable changes in the medium run after a permanent rise in the inflation target?","None of the above","Output","The real interest rate","The unemployment rate","Y, u and r return to Yₙ, uₙ and rₙ. Inflation and the nominal rate change, which are not listed."],
-// Round 82
-[7,"Participation falls while the employment rate rises. What must have happened to unemployment?","It fell by enough to outweigh the fall in participation","It rose, since fewer people are in the labor force","It was unchanged, since the labor force shrank","It cannot have changed, since both are ratios","Employment rate = participation × (1 − u). A rise despite lower participation needs a large enough rise in 1 − u."],
-[8,"Which must hold whenever actual inflation equals expected inflation?","None of the above","Inflation equals the target","Expected inflation equals last year's inflation","The weight θ equals zero","π = πᵉ only requires u = uₙ. The target, the past, and θ can all differ."],
-[9,"A central bank sets the policy rate. What pins down money growth in the medium run?","It must equal target inflation, since real money is constant","It is chosen directly by the central bank in advance","It must equal the growth rate of government spending","It must equal the growth rate of the policy rate","With constant M/P, M grows with P. The bank supplies the money demanded at its chosen rate."],
-// Round 83
-[7,"Which change raises both the natural rate and the equilibrium real wage?","None of the above","A rise in z","A rise in the markup","A fall in the markup","A rise in z raises u only. A rise in m raises u and lowers W/P. A fall in m lowers u and raises W/P."],
-[8,"Under θ = 1, what cumulative unemployment gap lowers inflation by one point?","A sum of gaps equal to 1/α","A sum of gaps equal to α","One year of any positive gap","No gap, since expectations adjust at once","Δπ = −α(u − uₙ) each year. A total fall of one point needs the gaps to add up to 1/α."],
-[9,"Which comparison decides whether a consolidation can be absorbed without a deflation spiral?","The new natural rate against minus expected inflation","The policy rate against current inflation","Actual output against last year's output","The nominal rate against the natural rate","If rₙ < −πᵉ, the bank would need a nominal rate below zero. Then output stays low and deflation can feed on itself."],
-// Round 84
-[7,"More unemployed stop searching while the number finding jobs is unchanged. What happens to measured average duration?","It falls, since the exit share rises","It rises, since fewer people are hired","It is unchanged, since hiring is unchanged","It rises, since unemployment is more persistent","Duration is the inverse of the share leaving unemployment. Leaving includes dropping out, so duration falls though no more jobs were found."],
-[8,"Inflation turns out above what wage setters expected. Who loses, and how?","Workers, whose real wage ends below the intended level","Firms, whose real wage costs end above the intended level","Workers, whose nominal wage ends below the agreed level","Neither, since indexation corrects the error","Nominal wages were set using πᵉ. Higher actual prices cut the real wage below what was intended."],
-[9,"A positive demand shock and a favorable supply shock hit together. What can be said about output and inflation?","Output rises and the effect on inflation is unclear","Output is unchanged and inflation rises","Output rises and inflation rises","Output is unclear and inflation falls","Demand raises Y and π. The supply shock raises Yₙ and lowers π but does not move Y at a given r."],
-// Round 85
-[7,"Which change shifts both the wage-setting and price-setting relations?","None of the above","A rise in z","A rise in the markup","A rise in the unemployment rate","z shifts only WS, m shifts only PS, and a change in u is a movement along WS."],
-[8,"With θ = 1, u is 1 point above uₙ one year and 1 point below it the next. How does inflation compare with the start?","The same as at the start","Lower than at the start","Higher than at the start","Back at the target","Δπ = −α(+1) then Δπ = −α(−1). The two changes cancel."],
-[9,"Tighter fiscal policy and looser monetary policy keep output at potential. What happens to investment?","It rises, since the real rate is lower","It falls, since taxes are higher","It is unchanged, since output is unchanged","It falls, since the deficit is larger","With Y fixed at Yₙ, the lower rate raises investment while higher taxes lower consumption."],
-// Round 86
-[7,"When P exceeds Pᵉ, which relation still holds exactly?","W/P = 1/(1+m) from price setting","W/P = F(u,z) from wage setting","W = P F(u,z) from wage setting","None of the above","Price setting always holds. Wage setting gives W/Pᵉ = F(u,z), so W/P differs when P ≠ Pᵉ."],
-[8,"With θ = 1, α doubles while the unemployment gap halves. What happens to the annual change in inflation?","It is unchanged","It doubles","It is halved","It quadruples","Δπ = −α(u − uₙ). Doubling one factor and halving the other leaves the product unchanged."],
-[9,"Why does a positive output gap raise inflation, using the wage and price logic?","Wage setters ask for more than price setting allows, so prices rise","Firms lower markups to hire more workers","Workers' reservation wages fall as unemployment falls","Productivity rises with higher output","A positive gap means u < uₙ. WS asks for a real wage above 1/(1+m), and firms raise prices to restore their markup."],
-// Round 87
-[7,"The markup rises and z falls so that the natural rate is unchanged. What happens to the real wage?","It falls, since price setting implies a lower real wage","It rises, since z fell","It is unchanged, since u is unchanged","None of the above","W/P = 1/(1+m), which falls when m rises. The fall in z shifts WS, not the real wage."],
-[8,"With θ = 0, z falls and unemployment is unchanged. What happens to inflation?","It settles at a lower constant level","It falls by more each year","It rises once and then stays high","It is unchanged, since expectations are anchored","uₙ falls, so u > uₙ. With θ = 0, that gives a constant gap below target."],
-[9,"A cost shock is misread as a demand boom and the bank tightens strongly. What happens to output relative to potential?","It falls below the new, lower potential","It stays above potential, since inflation rose","It returns to the old level of potential","It is unchanged, since potential fell","The bank sets r above the new rₙ. Demand falls below even the reduced Yₙ."],
-// Round 88
-[7,"The markup rises with P = Pᵉ. What restores labor market equilibrium?","Unemployment rises until wage setters ask for less","Wage setters accept a higher real wage","The markup falls back to its earlier level","None of the above","PS now implies a lower real wage. Higher unemployment weakens WS until the real wage asked for matches it."],
-[8,"With θ = 1, the bank announces a lower target that no one believes and u = uₙ. What happens to inflation?","It stays at last year's level","It falls to the new target","It falls halfway to the new target","It rises since the announcement adds uncertainty","If πᵉ = π₋₁ and u = uₙ, π = π₋₁. The target plays no role without credibility."],
-[9,"A higher natural rate of unemployment lowers potential output. Why?","Fewer workers are employed at the natural rate","Productivity falls when unemployment rises","Capital is destroyed when unemployment rises","The labor force shrinks when uₙ rises","Yₙ = L(1 − uₙ). With L unchanged, a higher uₙ means less employment."],
-// Round 89
-[7,"Workers in A have a higher reservation wage than in B, other things equal. What follows?","A has a higher natural rate and the same real wage","A has a higher real wage and the same natural rate","A has a higher natural rate and a higher real wage","A has a lower natural rate and the same real wage","The reservation wage works through z, shifting WS up. PS still fixes the real wage."],
-[8,"What keeps inflation permanently below target when θ = 0?","Unemployment staying above the natural rate","A positive output gap","A rise in the markup","An increase in the weight θ","With θ = 0, π − π̄ = −α(u − uₙ). A permanently negative value needs u > uₙ."],
-[9,"Why is the policy rate alone an unreliable gauge of tightness?","Stance depends on r relative to rₙ, which cannot be observed","Stance depends on money growth, which cannot be observed","Stance depends only on inflation expectations","Stance depends on the zero lower bound alone","The same r is tight if rₙ is low and loose if rₙ is high, and rₙ must be estimated."],
-// Round 90
-[7,"If uₙ rises, what happens to actual unemployment in the medium run?","It rises to the new natural rate","It stays at the old rate","It falls to offset the change","It rises and then falls below the old rate","In the medium run P = Pᵉ, so u = uₙ. Actual unemployment follows the natural rate."],
-[8,"With 0 < θ < 1, a supply spike has ended and u = uₙ. How does inflation fade?","Gradually, with a fraction θ of the excess carried each year","Immediately, since expectations reset to the target","Never, since the spike is carried forward in full","Not at all unless unemployment exceeds uₙ","π − π̄ = θ(π₋₁ − π̄). Each year the excess shrinks by the factor θ."],
-[9,"Which variable is determined by monetary policy in the medium run?","Inflation and the nominal interest rate","Potential output","The natural rate of interest","None of the above","This is neutrality. Real variables are fixed by real forces, and policy pins down only the nominal side."]
+  {t:"Chapter 19", q:"Flexible E: the central bank cuts i while G is unchanged. Investment:", c:"Rises through both i and Y", w:["Falls as capital flows abroad", "Is unchanged as NX absorbs it"], p:2, e:"Lower i and higher Y both raise I."},
+  {t:"Chapter 3", q:"In a closed economy with fixed I, G and T, households cut c₀. Equilibrium private saving:", c:"Is unchanged", w:["Rises one for one", "Falls with c₀", "Rises by c₁Δc₀"], p:1, e:"S = I + G − T, and none of those changed (paradox of saving)."},
+  {t:"Chapter 18", q:"A government wants to cut a trade deficit without changing Y. It should:", c:"Depreciate and cut G", w:["Depreciate and raise G", "Appreciate and cut G", "Appreciate and raise G"], p:0, e:"Depreciation raises NX and Y; lower G removes the extra output."},
+  {t:"Chapter 8", q:"πₜ = πₜ₋₁ − 0.5(uₜ − 5%). Inflation is 6%. To reach 2% in one year, u must be:", c:"13%", w:["9%", "7%", "11%"], p:0, e:"−4 = −0.5(u − 5), so u = 13%."},
+  {t:"Chapter 19", q:"Fixed E with perfect capital mobility: i* rises. The domestic i and Y:", c:"i up, Y down", w:["i same, Y down", "i up, Y up", "i same, Y up"], p:2, e:"Defending the peg requires i = i*."},
+  {t:"Chapter 17", q:"E is foreign currency per domestic unit. P rises 5%, P* rises 2%, E falls 3%. The real exchange rate ε:", c:"Is about unchanged", w:["Appreciates about 6%", "Depreciates about 6%", "Appreciates about 3%"], p:1, e:"%Δε ≈ %ΔE + %ΔP − %ΔP* = −3 + 5 − 2."},
+  {t:"Chapter 6", q:"A bank has assets 100 and capital 5. Assets lose 4% of value. Its leverage ratio goes from:", c:"20 to 96", w:["20 to 24", "5 to 9"], p:0, e:"Capital falls to 1 while assets are 96."},
+  {t:"Chapter 18", q:"A recession abroad hits while G is unchanged. The government budget is unaffected but S and I adjust so that:", c:"CA falls along with exports", w:["CA rises as imports fall", "CA is fixed by T − G"], p:2, e:"Lower Y* cuts exports by more than induced imports fall."},
+  {t:"Chapter 19", q:"Markets expect a devaluation of a peg. To hold E today, the central bank must set i:", c:"Above i*", w:["Below i*", "Equal to i*"], p:0, e:"Investors need compensation for the expected loss."},
+  {t:"Chapter 5", q:"The central bank cuts i. Which chain is correct in the IS–LM model?", c:"I up, then Y up, then C up", w:["C up, then i up, then I up", "M down, then I up, then Y up"], p:1, e:"Lower i raises I; the multiplier then raises Y, C and I."},
+  {t:"Chapter 7", q:"W = Pᵉ(1 − 2u + z), m = 0.25, z = 0.1. The natural rate is:", c:"15%", w:["10%", "20%", "25%"], p:3, e:"0.8 = 1.1 − 2u, so u = 0.15."},
+  {t:"Chapter 19", q:"Flexible E: business confidence falls and i is cut to restore Y, with T fixed. Consumption:", c:"Is unchanged", w:["Clearly rises", "Clearly falls"], p:2, e:"Y and T are unchanged, so disposable income and C are too."},
+  {t:"Chapter 18", q:"T falls in an open economy. Which pair rises for certain?", c:"Consumption and imports", w:["Exports and net exports", "Saving abroad and exports"], p:1, e:"Disposable income and output rise, so C and IM rise; exports depend on Y*."},
+  {t:"Chapter 6", q:"i = 2% and expected inflation falls from 3% to −1%. The real rate:", c:"Rises from −1% to 3%", w:["Falls from 5% to 1%", "Stays fixed at 2%"], p:2, e:"r ≈ i − πᵉ."},
+  {t:"Chapter 18", q:"Private saving rises while T − G and I are unchanged. The current account:", c:"Improves one for one", w:["Worsens one for one", "Stays the same as before"], p:1, e:"CA = S + (T − G) − I."},
+  {t:"Chapter 19", q:"Why is the open economy IS curve flatter than the closed one (same spending parameters, ignoring import leakage)?", c:"i also moves E and NX", w:["i no longer affects I", "G now depends on i", "T now depends on E"], p:0, e:"A rate cut raises I and, by depreciating E, NX."},
+  {t:"Chapter 9", q:"The central bank raises its inflation target, with rₙ unchanged and expectations anchored to it. Medium run M/P:", c:"Falls, as i is higher", w:["Rises, as P grows faster", "Is unchanged, as money is neutral"], p:2, e:"i = rₙ + π̄ rises, so real money demand falls."},
+  {t:"Chapter 17", q:"Can a country’s exports exceed its GDP?", c:null, w:["No, never at all", "Only if NX is zero", "Only with no imports"], p:0, e:"Yes: imported intermediate goods can be re-exported, so exports can exceed value added."},
+  {t:"Chapter 4", q:"Nominal income rises and the central bank holds i fixed. It must:", c:"Buy bonds, raising M", w:["Sell bonds, cutting M", "Buy bonds, cutting M", "Sell bonds, raising M"], p:2, e:"Money demand rises, so supply must rise through bond purchases."},
+  {t:"Chapter 19", q:"Flexible E: G is cut and i is cut to keep Y constant. The trade balance:", c:"Improves", w:["Worsens", "Is unchanged"], p:2, e:"Lower i depreciates E, raising NX with Y constant."},
+  {t:"Chapter 17", q:"E is fixed and domestic inflation exceeds foreign inflation. Over time:", c:"ε rises, NX tends to fall", w:["ε falls, NX tends to rise", "ε is fixed, NX is stable"], p:0, e:"ε = EP/P* appreciates when P grows faster than P*."},
+  {t:"Chapter 5", q:"A fiscal consolidation is paired with a monetary expansion. Which is certain?", c:null, w:["Output falls", "Output rises", "The interest rate rises"], p:0, e:"i falls for certain, but the net effect on Y is ambiguous."},
+  {t:"Chapter 17", q:"i = 6%, E = 1.00 and Ēᵉ = 1.00. For interest parity to hold, i* must be about:", c:null, w:["3%", "0%", "12%"], p:0, e:"With no expected change in E, i* = i = 6%."},
+  {t:"Chapter 18", q:"In the ZZ–DD diagram, at output below the level where trade balances:", c:null, w:["ZZ lies below DD", "ZZ coincides with DD", "NX is negative"], p:0, e:"NX = Z − D is positive there, so ZZ lies above DD."},
+  {t:"Chapter 8", q:"Wage indexation (λ) rises. For a given unemployment gap, the change in inflation is:", c:"Larger in absolute size", w:["Smaller in absolute size", "Exactly the same as before"], p:1, e:"Δπ = −α(u − uₙ)/(1−λ)."},
+  {t:"Chapter 2", q:"Under Okun’s law, output grows more slowly than its usual rate. Unemployment tends to:", c:"Rise, even if growth is positive", w:["Fall, as long as growth is positive", "Stay flat unless output shrinks"], p:1, e:"Growth must exceed its usual rate just to hold u steady."},
+  {t:"Chapter 19", q:"Flexible E: the foreign interest rate i* rises and i is held fixed. E and Y:", c:"E falls, Y rises", w:["E falls, Y falls", "E rises, Y falls"], p:2, e:"Depreciation raises NX, shifting IS right (Y* held fixed)."},
+  {t:"Chapter 18", q:"Foreign output Y* rises. Domestic output and net exports:", c:"Y up, NX up", w:["Y up, NX down", "Y down, NX up", "Y same, NX up"], p:3, e:"Exports rise by more than the induced imports."},
+  {t:"Chapter 18", q:"c₁ = 0.5, b₁ = 0.1, m₁ = 0.1 and x₁ = 0.2. Y* rises by 50. Net exports rise by:", c:"8", w:["10", "2"], p:0, e:"ΔX = 10, ΔY = 20, ΔIM = 2."},
+  {t:"Chapter 3", q:"c₁ = 0.5, b₁ = 0.25. Autonomous spending falls by 30. Output falls by:", c:"120", w:["60", "90", "40"], p:3, e:"The multiplier is 1/(1−0.5−0.25) = 4."},
+  {t:"Chapter 18", q:"The Marshall–Lerner condition holds. A real depreciation raises NX and therefore:", c:"Y rises, partly offsetting the NX gain", w:["Y rises, adding further to the NX gain", "Y falls, partly offsetting the NX gain"], p:0, e:"Higher Y raises imports, but NX still improves on balance."},
+  {t:"Chapter 9", q:"Output is above potential and expectations are de-anchored. If the central bank holds r fixed, inflation:", c:"Keeps rising each year", w:["Stays high but constant", "Falls back to target", "Rises once, then falls"], p:1, e:"Each year’s inflation becomes expected inflation, then the gap adds more."},
+  {t:"Chapter 19", q:"Flexible E: G rises and i is held fixed. E, I and NX:", c:"E same, I up, NX down", w:["E up, I down, NX down", "E down, I up, NX up"], p:2, e:"With i fixed, E is fixed; higher Y raises I and imports."},
+  {t:"Chapter 3", q:"C = c₀ + c₁(Y−T) and T = t₀ + t₁Y. A higher t₁ makes the multiplier:", c:"Smaller, stabilizing Y", w:["Larger, stabilizing Y", "Smaller, amplifying Y"], p:0, e:"The multiplier is 1/(1−c₁(1−t₁))."},
+  {t:"Chapter 19", q:"Flexible E: the central bank matches a rise in i*, keeping E fixed. Output:", c:"Falls", w:["Rises", "Holds"], p:1, e:"Higher i lowers investment while E gives no offset."},
+  {t:"Chapter 17", q:"i = 5%, i* = 3%. Under uncovered interest parity, investors expect the domestic currency to:", c:"Depreciate about 2%", w:["Appreciate about 2%", "Depreciate about 8%"], p:2, e:"The higher interest rate must be offset by an expected loss on the currency."},
+  {t:"Chapter 6", q:"Banks have higher leverage and less liquid assets. A fall in asset values will most likely:", c:null, w:["Lower x and shift IS right", "Raise r and shift LM down", "Raise H and shift IS right"], p:0, e:"Lending contracts, x rises and IS shifts left."},
+  {t:"Chapter 19", q:"Flexible E: the central bank raises i. Output and the exchange rate:", c:"Y down, E up", w:["Y down, E down", "Y up, E up", "Y up, E down"], p:0, e:"Higher i cuts I and appreciates the currency, which cuts NX."},
+  {t:"Chapter 7", q:"Unemployment benefits (z) rise. In the medium run the real wage:", c:null, w:["Rises and uₙ falls", "Rises and uₙ rises", "Falls and uₙ rises"], p:0, e:"uₙ rises but the real wage stays at 1/(1+m), set by price setting."},
+  {t:"Chapter 18", q:"I rises by 50, S rises by 20 and the budget deficit falls by 10. The current account:", c:"Falls by 20", w:["Falls by 80", "Rises by 20", "Falls by 40"], p:3, e:"ΔCA = 20 + 10 − 50."},
+  {t:"Chapter 17", q:"A country owns large foreign assets and has no foreign debt. Compared with GDP, its GNP is:", c:"Higher", w:["Lower", "Equal"], p:0, e:"GNP = GDP + net income from abroad."},
+  {t:"Chapter 5", q:"I = b₀ + b₁Y − b₂i. A larger b₂ makes the IS curve (i on the vertical axis):", c:"Flatter", w:["Steeper", "Shift right", "Shift left"], p:1, e:"Output responds more to any change in i."},
+  {t:"Chapter 18", q:"A country runs a current account deficit. Domestically, this means:", c:"Investment exceeds total saving", w:["Total saving exceeds investment", "The budget must be in deficit"], p:0, e:"CA = S + (T − G) − I is negative."},
+  {t:"Chapter 19", q:"A peg is maintained and Y* falls. Domestic Y and M:", c:"Both fall", w:["Both rise", "Y falls, M rises", "Y rises, M falls"], p:2, e:"NX falls, money demand falls and M must shrink to keep i = i*."},
+  {t:"Chapter 6", q:"The risk premium x rises. To keep output unchanged, the central bank should:", c:"Lower r by the rise in x", w:["Raise r by the rise in x", "Hold r and M constant", "Lower πᵉ by the rise in x"], p:1, e:"Investment depends on r + x. This assumes the zero lower bound does not bind."},
+  {t:"Chapter 9", q:"At the zero lower bound, output is below potential and πᵉ falls. The real rate and output:", c:"r rises, Y falls further", w:["r falls, Y recovers", "r rises, Y recovers"], p:2, e:"r = 0 − πᵉ: the deflation spiral."},
+  {t:"Chapter 19", q:"Flexible E: Y* rises and i is unchanged. Output and E:", c:"Y up, E same", w:["Y up, E up", "Y same, E up", "Y down, E same"], p:2, e:"IS shifts right; interest parity is unaffected."},
+  {t:"Chapter 19", q:"Flexible E: the expected future exchange rate falls and i is unchanged. Then:", c:null, w:["E rises and Y falls", "E falls and Y falls", "E is fixed and Y rises"], p:0, e:"E falls, NX rises and Y rises."},
+  {t:"Chapter 4", q:"A one-year bond pays $100. The market interest rate rises. Its price and the return to a new buyer:", c:"Price down, return up", w:["Price up, return down", "Price down, return down"], p:0, e:"i = (100 − P)/P, so price and yield move in opposite directions."},
+  {t:"Chapter 18", q:"Output is too low and there is a trade surplus. To raise Y and move NX toward zero:", c:"Raise G", w:["Cut G", "Raise ε", "Lower ε"], p:3, e:"G raises Y and lowers NX. Depreciation would enlarge the surplus."},
+  {t:"Chapter 18", q:"c₁ = 0.5, b₁ = 0.1, m₁ = 0.1 and x₁ = 0.2. Y* rises by 50. Domestic output rises by:", c:null, w:["10", "25", "50"], p:0, e:"ΔY = 0.2×50/(1 − 0.6 + 0.1) = 20."},
+  {t:"Chapter 8", q:"Expectations are anchored at 2% and u stays 1 point below uₙ, with α = 0.5. Inflation:", c:"Holds steady at 2.5%", w:["Rises 0.5 points a year", "Holds steady at 2.0%"], p:0, e:"π = 2 + 0.5×1 every year."},
+  {t:"Chapter 18", q:"A real depreciation occurs but import and export volumes do not respond at all. The trade balance:", c:null, w:["Improves at once", "Is left unchanged", "Moves to a surplus"], p:0, e:"Imports cost more in domestic goods (IM/ε), so NX worsens."},
+  {t:"Chapter 2", q:"Nominal GDP rises 8% while the GDP deflator rises 10%. Real GDP has approximately:", c:"Fallen by 2%", w:["Risen by 2%", "Risen by 18%"], p:2, e:"Real growth ≈ nominal growth − inflation = 8 − 10."},
+  {t:"Chapter 19", q:"Flexible E: G rises and the central bank raises i to keep Y fixed. Which falls?", c:"Both I and NX", w:["I, but not NX", "NX, but not I", "Neither I nor NX"], p:2, e:"Higher i lowers I and appreciates E."},
+  {t:"Chapter 19", q:"Flexible E: business confidence falls and the central bank cuts i to restore Y. E and NX:", c:"E down, NX up", w:["E down, NX down", "E up, NX up", "E up, NX down"], p:2, e:"Lower i depreciates the currency."},
+  {t:"Chapter 4", q:"The public holds no currency and θ = 0.25. The central bank raises H by 20. The money supply rises by:", c:null, w:["5", "20", "25"], p:0, e:"M = H/θ, so it rises by 20 × 4 = 80."},
+  {t:"Chapter 18", q:"c₁ = 0.6, b₁ = 0.2, m₁ = 0.3. G rises by 10. The change in NX is:", c:"−6", w:["−15", "+6"], p:1, e:"ΔNX = −m₁ΔY = −0.3×20."},
+  {t:"Chapter 7", q:"The markup m rises. The natural unemployment rate (uₙ) and natural real wage:", c:"uₙ up, real wage down", w:["uₙ up, real wage up", "uₙ down, real wage down"], p:0, e:"PS shifts down along a downward sloping WS curve."},
+  {t:"Chapter 17", q:"The expected future exchange rate rises, with i and i* fixed. Today’s E:", c:"Rises", w:["Falls", "Is fixed", "Turns zero"], p:0, e:"E = Ēᵉ(1+i)/(1+i*)."},
+  {t:"Chapter 5", q:"Taxes rise, but the central bank wants output unchanged. Then i, C and I:", c:"i down, C down, I up", w:["i down, C up, I down", "i up, C down, I down"], p:1, e:"Same Y with higher T cuts C; a lower i raises I."},
+  {t:"Chapter 17", q:"GDP is 500, residents earn 40 abroad and foreigners earn 70 here. GNP is:", c:"470", w:["530", "610", "390"], p:3, e:"GNP = 500 + 40 − 70."},
+  {t:"Chapter 17", q:"i = i* and E = 1.20, while the expected rate next year is 1.14. Investors will:", c:null, w:["Prefer domestic bonds", "Be exactly indifferent", "Hold no bonds at all"], p:0, e:"The domestic currency is expected to lose value, so they prefer foreign bonds."},
+  {t:"Chapter 17", q:"E rises from 0.80 to 0.90 pounds per dollar. For a US buyer, British goods at fixed pound prices are:", c:"Cheaper in dollars", w:["Dearer in dollars", "Unchanged in dollars"], p:1, e:"Each dollar now buys more pounds."},
+  {t:"Chapter 3", q:"c₁ = 0.6. G and T both rise by 100. Equilibrium output:", c:"Rises by 100", w:["Stays unchanged", "Rises by 150"], p:0, e:"ΔY = 100/0.4 − 0.6×100/0.4 = 100."},
+  {t:"Chapter 9", q:"A permanent rise in m hits an economy at potential. In the medium run:", c:null, w:["Yₙ rises and rₙ falls", "Yₙ is unchanged", "Target inflation rises"], p:0, e:"Yₙ falls, so rₙ must rise."},
+  {t:"Chapter 18", q:"Two countries share c₁ and b₁. In the one with the larger m₁, a rise in G:", c:"Raises output by less", w:["Raises output by more", "Leaks less into imports"], p:1, e:"A larger m₁ lowers the multiplier."},
+  {t:"Chapter 18", q:"All countries raise G together. Compared with acting alone, each sees:", c:"More Y, smaller NX fall", w:["Less Y, smaller NX fall", "More Y, larger NX fall", "Less Y, larger NX fall"], p:1, e:"Partners’ extra demand lifts exports."},
+  {t:"Chapter 6", q:"The riskless rate is 4% and default probability rises from 0 to 2% (zero recovery). The risk premium is about:", c:"2.1%", w:["6.1%", "0.2%"], p:2, e:"x = (1+i)p/(1−p) = 1.04×0.02/0.98."},
+  {t:"Chapter 18", q:"c₁ = 0.6, b₁ = 0.2, m₁ = 0.3. G rises by 10. The change in Y is:", c:"20", w:["50", "10", "25"], p:2, e:"10/(1 − 0.6 − 0.2 + 0.3) = 20."},
+  {t:"Chapter 19", q:"Flexible E: i is cut. The effect on net exports is:", c:"Ambiguous in sign", w:["Certainly positive", "Certainly negative"], p:0, e:"Depreciation raises NX, but higher Y raises imports."},
+  {t:"Chapter 2", q:"Oil, which is entirely imported and bought by households, jumps in price. Which index reacts more directly?", c:"CPI, not the deflator", w:["Deflator, not the CPI", "Both of them equally"], p:0, e:"The CPI includes imported consumption; the deflator covers only domestic production."},
+  {t:"Chapter 18", q:"m₁ = 0 versus m₁ = 0.2, with c₁ + b₁ = 0.6. The multiplier changes from:", c:"2.5 to about 1.67", w:["2.5 to exactly 2.0", "1.67 to about 2.5", "2.0 to about 1.67"], p:3, e:"1/(1−0.6) = 2.5 and 1/(1−0.6+0.2) = 1.67."},
+  {t:"Chapter 9", q:"Money growth rises permanently. In the medium run, the nominal and real rates:", c:"i up, r unchanged", w:["i down, r down", "i up, r up"], p:2, e:"Money is neutral: i = rₙ + π."},
+  {t:"Chapter 19", q:"A pegged country devalues, and the new peg is credible. i and Y:", c:"i same, Y up", w:["i down, Y up", "i up, Y down", "i same, Y down"], p:1, e:"i stays at i*, while the depreciation raises NX."},
+  {t:"Chapter 17", q:"A real appreciation can occur even while E is constant, if:", c:"P rises faster than P*", w:["P* rises faster than P", "P and P* rise equally"], p:1, e:"ε = EP/P*."},
+  {t:"Chapter 2", q:"Discouraged workers stop searching. With employment unchanged, the unemployment rate (u) and participation rate (p):", c:"u falls, p falls", w:["u falls, p rises", "u rises, p falls", "u rises, p rises"], p:0, e:"They leave both the unemployed and the labour force."},
+  {t:"Chapter 18", q:"Compared with a closed economy, a higher propensity to import makes a rise in G:", c:"Raise Y less, cut NX more", w:["Raise Y more, cut NX more", "Raise Y less, cut NX less"], p:1, e:"More of each spending round leaks abroad."},
+  {t:"Chapter 19", q:"Flexible E: monetary expansion raises Y through:", c:"Higher I and higher NX", w:["Higher G and higher I", "Lower I and higher NX", "Higher E and higher C"], p:1, e:"A lower i raises investment and depreciates the currency."},
+  {t:"Chapter 9", q:"After a permanent fiscal consolidation, medium run output, r and investment:", c:"Y same, r down, I up", w:["Y down, r down, I down", "Y same, r up, I down", "Y down, r same, I same"], p:0, e:"The natural rate falls until demand again equals Yₙ."},
+  {t:"Chapter 5", q:"G rises while the central bank holds i fixed. Investment:", c:"Rises because Y rises", w:["Falls due to crowding out", "Is unaffected since i is fixed"], p:1, e:"I depends positively on Y and negatively on i; only Y changes."},
+  {t:"Chapter 19", q:"Fixed E with credible peg: the output multiplier of G, compared with flexible E where i is raised to offset, is:", c:"Larger under the peg", w:["Smaller under the peg", "Identical in both cases"], p:2, e:"The peg prevents an offsetting rate rise."},
+  {t:"Chapter 18", q:"Output is too high and there is a trade surplus. Which mix hits both targets?", c:"Appreciate; G may go either way", w:["Depreciate; G must be increased", "Depreciate; G may go either way"], p:1, e:"Appreciation lowers both NX and Y; the G change depends on the sizes of the two gaps."},
+  {t:"Chapter 3", q:"c₁ = 0.75. Taxes fall by 40. Equilibrium output rises by:", c:null, w:["40", "160", "30"], p:0, e:"The tax multiplier is c₁/(1−c₁) = 3, so output rises by 120."},
+  {t:"Chapter 19", q:"Under a credible peg with mobile capital, a central bank wanting to fight a recession can:", c:null, w:["Cut i below the level of i*", "Raise M and lower i for good", "Raise i to lift net exports"], p:0, e:"Monetary policy is lost; only fiscal policy or a change in the peg remains."},
+  {t:"Chapter 17", q:"i rises and i* rises by the same amount, with Ēᵉ fixed. The exchange rate E:", c:"Stays about the same", w:["Appreciates strongly", "Depreciates strongly", "Doubles in value"], p:2, e:"Only the ratio (1+i)/(1+i*) matters."},
+  {t:"Chapter 8", q:"π = πᵉ + (m+z) − αu. A larger α means a given supply shock raises uₙ by:", c:"Less than before", w:["More than before", "The same amount"], p:1, e:"uₙ = (m+z)/α."},
+  {t:"Chapter 19", q:"Fixed E: G rises. To hold the peg, the central bank must:", c:"Raise M, keeping i at i*", w:["Cut M, keeping i at i*", "Raise i above the level i*"], p:0, e:"Higher Y raises money demand."},
+  {t:"Chapter 4", q:"At the zero lower bound, an open market purchase mainly:", c:"Raises M, i stays at 0", w:["Lowers i, M stays fixed", "Raises M, i falls below 0", "Lowers M, i stays at 0"], p:3, e:"People and banks are indifferent and simply hold the extra money or reserves."},
+  {t:"Chapter 18", q:"Domestic government spending rises. Output and net exports:", c:"Y up, NX down", w:["Y up, NX up", "Y down, NX down", "Y down, NX up"], p:0, e:"Higher income raises imports while exports are unchanged."},
+  {t:"Chapter 19", q:"Fixed E with mobile capital: taxes rise. Y and M:", c:"Both fall", w:["Both rise", "Y falls, M rises", "Y rises, M falls"], p:2, e:"Money demand falls, so M must fall to keep i = i*."},
+  {t:"Chapter 5", q:"Consumer confidence falls and the central bank holds i fixed. Investment:", c:"Falls as sales drop", w:["Rises as saving rises", "Holds as i is fixed"], p:0, e:"Lower Y reduces investment."},
+  {t:"Chapter 19", q:"With i fixed, the open economy G multiplier compared with the closed one (same c₁, b₁) is:", c:"Smaller", w:["Larger", "Equal"], p:2, e:"Part of demand leaks into imports."},
+  {t:"Chapter 9", q:"x rises permanently. For output to be at potential in the medium run:", c:"rₙ falls, r + x is same", w:["rₙ rises, r + x rises", "rₙ is same, r + x rises"], p:0, e:"Demand at Yₙ requires the same borrowing rate."},
+  {t:"Chapter 18", q:"c₁ = 0.5, b₁ = 0.2, m₁ = 0.2. T rises by 10. Net exports:", c:"Rise by 2", w:["Rise by 10", "Fall by 2"], p:0, e:"Y falls 10, so imports fall 2."},
+  {t:"Chapter 18", q:"Foreigners’ propensity to buy our exports (x₁) rises. Which is correct?", c:"Y, C and NX all rise", w:["Y and C rise, NX falls", "Y and NX rise, C falls", "NX rises, Y and C fixed"], p:0, e:"Higher exports raise income, and induced imports only partly offset them."},
+  {t:"Chapter 3", q:"c₁ rises while autonomous spending stays positive and unchanged. The multiplier and output:", c:"Both rise", w:["Both fall", "Only one rises", "Neither moves"], p:1, e:"A larger c₁ raises 1/(1−c₁), and output is the multiplier times autonomous spending."},
+  {t:"Chapter 18", q:"The deficit G − T rises by 30, S rises by 20 and I falls by 5. The current account:", c:"Falls by 5", w:["Falls by 15", "Rises by 5"], p:0, e:"ΔCA = 20 − 30 + 5."},
+  {t:"Chapter 19", q:"Fixed E: government spending rises. Net exports:", c:null, w:["Rise", "Stay unchanged", "Turn positive"], p:0, e:"Imports rise with Y, so NX falls."},
+  {t:"Chapter 2", q:"The GDP deflator rises 5% while real GDP falls 2%. Nominal GDP changes by about:", c:"+3%", w:["+7%", "−7%"], p:2, e:"Nominal growth ≈ inflation + real growth."},
+  {t:"Chapter 8", q:"θ = 1. After a temporary boom, u returns to uₙ. Inflation then:", c:"Stays at its new high", w:["Returns to old level", "Keeps on accelerating"], p:0, e:"With no gap, π equals last year’s π."},
+  {t:"Chapter 17", q:"A country runs a trade deficit and has zero net income from abroad. It must have:", c:"A net financial inflow", w:["A net financial outflow", "A balanced capital flow"], p:1, e:"It borrows or sells assets to pay for the gap."},
+  {t:"Chapter 18", q:"A real depreciation, with Marshall–Lerner holding, shifts which lines in the DD–ZZ diagram?", c:"ZZ and NX up, DD fixed", w:["DD and ZZ up, NX fixed", "DD and NX up, ZZ fixed"], p:1, e:"Domestic demand is unchanged at a given Y."},
+  {t:"Chapter 2", q:"A farmer sells wheat for 40 to a miller, who sells flour for 70 to a baker, who sells bread for 120. GDP rises by:", c:"120", w:["230", "190", "80"], p:3, e:"Count the final good, or the value added: 40 + 30 + 50."},
+  {t:"Chapter 18", q:"c₁ = 0.7, b₁ = 0.1, m₁ = 0.3. To raise Y by 40, G must rise by:", c:"20", w:["8", "12", "40"], p:0, e:"The multiplier is 1/(1 − 0.8 + 0.3) = 2."},
+  {t:"Chapter 18", q:"To shrink a trade deficit by cutting G alone, a country with a small m₁ needs:", c:"A larger fall in Y", w:["A smaller fall in Y", "No change in Y"], p:2, e:"ΔNX = −m₁ΔY."},
+  {t:"Chapter 7", q:"Stronger competition policy lowers the markup. In the medium run:", c:"uₙ down, W/P up", w:["uₙ down, W/P down", "uₙ up, W/P up"], p:2, e:"PS shifts up along WS."},
+  {t:"Chapter 19", q:"Flexible E, i fixed: G rises and Y* falls, leaving Y unchanged. Net exports:", c:"Fall", w:["Rise", "Hold"], p:0, e:"Exports fall while imports are unchanged."},
+  {t:"Chapter 4", q:"A bond paying $110 in one year sells for $100 today. Its interest rate is:", c:null, w:["9.1%", "11%", "1.1%"], p:0, e:"i = (110 − 100)/100 = 10%."},
+  {t:"Chapter 19", q:"Flexible E: T is cut and i is held fixed. Y, E and NX:", c:"Y up, E same, NX down", w:["Y up, E up, NX down", "Y up, E down, NX up", "Y same, E same, NX down"], p:3, e:"Interest parity fixes E; imports rise with Y."},
+  {t:"Chapter 18", q:"Two trading partners are both in recession with trade deficits. Each would most prefer that:", c:"The other one expands", w:["It alone should expand", "Both of them contract"], p:0, e:"A partner’s expansion raises exports and output without worsening its own balance."},
+  {t:"Chapter 3", q:"c₁ = 0.5. G and T both rise by 20. Equilibrium output rises by:", c:null, w:["0", "40", "10"], p:0, e:"The balanced budget multiplier is 1, so output rises by 20."},
+  {t:"Chapter 17", q:"E falls with P and P* fixed. For domestic buyers, foreign goods become:", c:"More expensive", w:["Less expensive", "No different"], p:1, e:"One unit of domestic currency buys less foreign currency."},
+  {t:"Chapter 7", q:"m = 0.05, z = 0.03 and α = 1 in π = πᵉ + m + z − αu. The natural rate is:", c:null, w:["2%", "5%", "3%"], p:0, e:"uₙ = (m + z)/α = 8%."},
+  {t:"Chapter 19", q:"Flexible E: T is cut and i is raised to hold Y fixed. C and I:", c:"C up, I down", w:["C down, I down", "C up, I up"], p:1, e:"Disposable income rises, while a higher i lowers investment."},
+  {t:"Chapter 19", q:"Flexible E: i* rises and i is fixed (Y* unchanged). Then:", c:null, w:["E rises and Y falls", "E and Y are fixed", "E falls and Y falls"], p:0, e:"E falls, so NX and Y rise."},
+  {t:"Chapter 4", q:"The central bank sells bonds. Its assets, central bank money and i:", c:"Assets down, H down, i up", w:["Assets up, H down, i up", "Assets down, H up, i down"], p:0, e:"The bonds leave its balance sheet and money is withdrawn."},
+  {t:"Chapter 18", q:"Y* rises. Which lines shift in the DD–ZZ diagram?", c:"ZZ and NX up, DD fixed", w:["DD and ZZ up, NX fixed", "DD up, ZZ and NX fixed"], p:2, e:"Foreign income changes exports, not domestic demand."},
+  {t:"Chapter 18", q:"c₁ = 0.7, b₁ = 0.1, m₁ = 0.3. G rises enough to raise Y by 40. Net exports:", c:"Fall by 12", w:["Fall by 6", "Rise by 12"], p:1, e:"ΔNX = −0.3×40."},
+  {t:"Chapter 2", q:"The labour force is 200 with 10 unemployed. Five of them stop searching. The unemployment rate goes from:", c:"5% to about 2.6%", w:["5% to about 7.5%", "5% to about 10.0%"], p:1, e:"It becomes 5/195."},
+  {t:"Chapter 9", q:"The risk premium x rises and the central bank keeps r fixed, with anchored expectations. Y and π:", c:"Y down, π below π̄", w:["Y down, π above π̄", "Y up, π above π̄", "Y same, π below π̄"], p:2, e:"IS shifts left, creating a negative output gap."},
+  {t:"Chapter 19", q:"Fixed E: foreign output rises, with i* unchanged. Y, i and NX:", c:"Y up, i same, NX up", w:["Y up, i up, NX up", "Y up, i same, NX down", "Y same, i same, NX up"], p:0, e:"Exports rise by more than induced imports."},
+  {t:"Chapter 18", q:"Under a J-curve, the trade balance after a depreciation:", c:"Worsens, then improves", w:["Improves, then worsens", "Improves at once", "Worsens permanently"], p:2, e:"Prices change before quantities adjust."},
+  {t:"Chapter 3", q:"C = 100 + 0.8(Y−T), I = 100, G = 100, T = 100. Equilibrium output is:", c:"1100", w:["1500", "900", "1400"], p:0, e:"Y = (100 − 80 + 200)/0.2."},
+  {t:"Chapter 19", q:"Fixed E: the foreign central bank cuts i*. Domestic i and Y:", c:"i falls, Y rises", w:["i is fixed, Y falls", "i falls, Y falls"], p:2, e:"The peg forces i down with i*."},
+  {t:"Chapter 18", q:"Net exports are −25 and net income from abroad is +10. The current account is:", c:null, w:["+35", "−35", "−25"], p:0, e:"CA = NX + NI = −15."},
+  {t:"Chapter 9", q:"A shock raises uₙ. Expectations stay anchored, but the central bank keeps u at the old uₙ. Inflation:", c:null, w:["Returns to target", "Rises without limit", "Falls below target"], p:0, e:"It stays constant above target, since the gap is constant."},
+  {t:"Chapter 19", q:"Flexible E: the expected future E rises and i is fixed. E and Y:", c:"E up, Y down", w:["E up, Y up", "E down, Y down"], p:2, e:"The appreciation today reduces NX."},
+  {t:"Chapter 5", q:"IS is Y = 840 − 2000i and the multiplier is 2. i = 5% and G rises by 50. To keep Y unchanged, i must:", c:"Rise to 10%", w:["Rise to 7.5%", "Rise to 15%"], p:2, e:"G adds 100 to Y, which needs 2000Δi = 100."},
+  {t:"Chapter 18", q:"c₁ = 0.5, b₁ = 0.2, m₁ = 0.2. T rises by 10. Output falls by:", c:null, w:["20", "5", "33"], p:0, e:"The change is −0.5×10/0.5, a fall of 10."},
+  {t:"Chapter 18", q:"G rises. In a graph of NX against Y, the NX line:", c:"Does not shift", w:["Shifts downward", "Shifts upward", "Becomes flat"], p:0, e:"The economy moves along the line as Y rises."},
+  {t:"Chapter 5", q:"A larger b₁ (investment response to sales) means a given cut in i produces:", c:"A larger rise in Y", w:["A smaller rise in Y", "An equal rise in Y", "A small fall in Y"], p:2, e:"The multiplier 1/(1−c₁−b₁) is larger."},
+  {t:"Chapter 19", q:"Flexible E: the central bank cuts i. Consumption and investment:", c:"Both rise", w:["Both fall", "Only C rises", "Only I rises"], p:0, e:"Higher Y raises C, and lower i with higher Y raises I."},
+  {t:"Chapter 7", q:"The minimum wage is raised. The natural rate and natural real wage:", c:"uₙ up, W/P same", w:["uₙ up, W/P up", "uₙ same, W/P up", "uₙ down, W/P same"], p:3, e:"z shifts WS up; price setting still fixes W/P."},
+  {t:"Chapter 19", q:"Flexible E: the expected future E rises and the central bank adjusts i to keep E fixed. Then:", c:null, w:["Y falls as i rises", "Y and i are unchanged", "Y rises as i rises"], p:0, e:"i must fall, so investment and Y rise."},
+  {t:"Chapter 18", q:"A depreciation is paired with a cut in G that holds Y fixed (r and T fixed). C+I+G and NX:", c:"Demand down, NX up", w:["Demand up, NX up", "Demand down, NX down", "Demand same, NX up"], p:3, e:"Y = domestic demand + NX."},
+  {t:"Chapter 6", q:"A bank has assets 100 and capital 10. Assets earn 5% and liabilities cost 3%. Return on capital is:", c:null, w:["5%", "2%", "50%"], p:0, e:"(5 − 2.7)/10 = 23%."},
+  {t:"Chapter 17", q:"The expected future E rises and i* is fixed. To keep today’s E unchanged, i must:", c:"Be lowered", w:["Be raised", "Stay as is"], p:0, e:"A lower i offsets the higher Ēᵉ in E = Ēᵉ(1+i)/(1+i*)."},
+  {t:"Chapter 19", q:"Fixed E: consumer confidence rises. M and i:", c:"M rises, i is fixed", w:["M falls, i is fixed", "M is fixed, i rises"], p:1, e:"The central bank meets the higher money demand."},
+  {t:"Chapter 4", q:"The reserve ratio θ rises with H fixed and no currency held. M and i:", c:"M falls, i rises", w:["M rises, i falls", "M falls, i falls"], p:1, e:"Demand for reserves θMd rises, pushing up i."},
+  {t:"Chapter 7", q:"The labour force is 100 and Y = N. The natural rate rises from 5% to 8%. Potential output:", c:"Falls from 95 to 92", w:["Rises from 92 to 95", "Falls from 100 to 97"], p:2, e:"Yₙ = L(1 − uₙ)."},
+  {t:"Chapter 17", q:"Residents’ earnings from assets abroad rise, with domestic production unchanged. Then:", c:"GNP up, GDP same", w:["GDP up, GNP same", "GNP up, GDP up", "GNP down, GDP same"], p:1, e:"GNP = GDP + net income."},
+  {t:"Chapter 17", q:"P* rises while E and P are fixed. ε and net exports (Marshall–Lerner holds):", c:"ε falls, NX rises", w:["ε rises, NX falls", "ε falls, NX falls"], p:1, e:"Domestic goods become relatively cheaper."},
+  {t:"Chapter 6", q:"i = 3%, expected inflation = 2% and x = 4%. The real borrowing rate for firms is:", c:"5%", w:["9%", "1%", "3%"], p:1, e:"r + x = (3 − 2) + 4."},
+  {t:"Chapter 17", q:"i* = 8% and the domestic currency is expected to appreciate 5%. The foreign bond’s domestic currency return is:", c:"About 3%", w:["About 13%", "About 8%", "About 5%"], p:1, e:"Return ≈ i* − expected appreciation."},
+  {t:"Chapter 17", q:"i* = 4% and the domestic currency is expected to depreciate 3%. Parity requires i of about:", c:null, w:["1%", "4%", "3%"], p:0, e:"i ≈ i* + expected depreciation = 7%."},
+  {t:"Chapter 8", q:"θ = 0 and u is held below uₙ for many years. Inflation is:", c:"Constant above π̄", w:["Rising every year", "Equal to π̄", "Falling yearly"], p:1, e:"Expectations stay at π̄, so only a constant gap is added."},
+  {t:"Chapter 19", q:"Flexible E: a rise in i has an ambiguous effect on NX because of:", c:"Stronger E against lower Y", w:["Higher G against lower T", "Higher Y* against lower Y", "Lower P against higher P*"], p:1, e:"Appreciation cuts NX, while lower income cuts imports."},
+  {t:"Chapter 4", q:"Md = $Y(0.3 − i) and M = 200. $Y rises from 1000 to 2000 with M fixed. The new i is:", c:"20%", w:["10%", "15%", "25%"], p:2, e:"200 = 2000(0.3 − i)."},
+  {t:"Chapter 17", q:"E = 2, P = 10 and P* = 25. The real exchange rate is:", c:"0.8", w:["5.0", "1.25", "0.2"], p:3, e:"ε = EP/P* = 20/25."},
 ];
-const N=Q.length,TAG={7:"Chapter 7: Labor market",8:"Chapter 8: Phillips curve",9:"Chapter 9: IS-LM-PC"};
-const state={}; let cur=0;
+
+/* build option lists */
+Q.forEach((q,i)=>{
+  const nota=NOTAS[i%NOTAS.length];
+  if(q.c!==null && q.w.length===3){ /* four real options, no "None of the above" */
+    const o=q.w.slice(); o.splice(q.p,0,q.c); q.opts=o; q.ans=q.p; return;
+  }
+  if(q.c===null){ q.opts=q.w.slice(); q.ans=3; }
+  else{
+    const o=[]; let wi=0;
+    for(let k=0;k<3;k++) o.push(k===q.p ? q.c : q.w[wi++]);
+    q.opts=o; q.ans=q.p;
+  }
+  q.opts.push(nota);
+});
+
+/* ---------- STATE ---------- */
+const N=Q.length;
+let ans=new Array(N).fill(null), cur=0;
+try{ const s=JSON.parse(localStorage.getItem(LS)||"null"); if(s&&Array.isArray(s.a)) ans=s.a.concat(new Array(N).fill(null)).slice(0,N); }catch(e){}
+function save(){ try{ localStorage.setItem(LS,JSON.stringify({a:ans})); }catch(e){} }
+
 const $=id=>document.getElementById(id);
-function layout(i){
-  const q=Q[i],all=[{t:q[2],c:true},{t:q[3],c:false},{t:q[4],c:false},{t:q[5],c:false}];
-  const n=all.find(x=>x.t==="None of the above");
-  if(!n){const pos=(i*3+1)%4,w=all.slice(1),o=[];let k=0;for(let j=0;j<4;j++)o.push(j===pos?all[0]:w[k++]);return o}
-  const rest=all.filter(x=>x!==n);
-  if(n.c)return[...rest,n];
-  const pos=(i*3+1)%3,w=rest.filter(x=>!x.c),right=rest.find(x=>x.c),o=[];let k=0;
-  for(let j=0;j<3;j++)o.push(j===pos?right:w[k++]);
-  return[...o,n];
+const L=["A","B","C","D"];
+$("quizTitle").textContent=QUIZ_TITLE;
+
+function fromHash(){
+  const m=/^#q(\d+)$/.exec(location.hash);
+  if(m){ const n=parseInt(m[1],10); if(n>=1&&n<=N) return n-1; }
+  return null;
 }
+
+/* ---------- RENDER ---------- */
 function render(){
-  const q=Q[cur],o=layout(cur),s=state[cur];
-  let h=`<div class="top"><span class="tag">${TAG[q[0]]}</span><span class="count">Question ${cur+1} of ${N}</span></div><h1>${q[1]}</h1>`;
-  o.forEach((x,j)=>{let c="opt";if(s!==undefined){if(x.c)c+=" ok";else if(j===s)c+=" bad"}
-    h+=`<button class="${c}" data-j="${j}" ${s!==undefined?"disabled":""}>${x.t}</button>`});
-  if(s!==undefined)h+=`<div class="why"><b>${o[s].c?"Correct.":"Not quite."}</b>${q[6]}</div>`;
-  $("app").innerHTML=h;
-  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{state[cur]=+b.dataset.j;render()});
-  $("prev").disabled=cur===0;$("next").disabled=cur===N-1;
-  history.replaceState(null,"","#q"+(cur+1));window.scrollTo(0,0);
+  if(N===0){
+    $("count").textContent="0 / 0";
+    $("prog").style.width="0%";
+    $("prev").disabled=true; $("next").disabled=true;
+    $("main").innerHTML='<p class="empty">No questions yet.<br>Add them to the <b>Q</b> array in the script.</p>';
+    document.title=QUIZ_TITLE;
+    return;
+  }
+  const q=Q[cur], a=ans[cur];
+  $("count").innerHTML="<b>"+(cur+1)+"</b> / "+N;
+  const done=ans.filter(x=>x!==null).length;
+  $("prog").style.width=(done/N*100)+"%";
+  $("prev").disabled=cur===0;
+  $("next").disabled=cur===N-1;
+
+  let h='<span class="chip">'+q.t+'</span><p class="q">'+q.q+'</p><ul class="opts">';
+  q.opts.forEach((o,k)=>{
+    let cls="opt", mark="";
+    if(a!==null){
+      if(k===q.ans){cls+=" right"; mark="✓";}
+      else if(k===a){cls+=" wrong"; mark="✗";}
+      else cls+=" dim";
+    }
+    h+='<li><button class="'+cls+'" data-k="'+k+'"'+(a!==null?" disabled":"")+'><span class="l">'+L[k]+'</span><span class="t">'+o+'</span><span class="m" aria-hidden="true">'+mark+'</span></button></li>';
+  });
+  h+='</ul>';
+  if(a!==null){
+    const ok=a===q.ans;
+    h+='<div class="explain '+(ok?"ok":"no")+'"><strong>'+(ok?"Correct.":"Not quite. The answer is "+L[q.ans]+".")+'</strong>'+q.e+'</div>';
+    h+='<button class="retry" id="retry">Try this question again</button>';
+  }
+  $("main").innerHTML=h;
+  document.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.k)));
+  const r=$("retry"); if(r) r.addEventListener("click",()=>{ans[cur]=null;save();render();});
+  document.title="Q"+(cur+1)+" · "+QUIZ_TITLE;
 }
-function go(i){cur=Math.max(0,Math.min(N-1,i));render()}
-function sheet(){
-  let g="",r=0,w=0;
-  for(let i=0;i<N;i++){const s=state[i];let c="";if(s!==undefined){if(layout(i)[s].c){c="r";r++}else{c="w";w++}}if(i===cur)c+=" cur";g+=`<button class="${c}" data-i="${i}">${i+1}</button>`}
-  $("grid").innerHTML=g;$("score").textContent=`Answered ${r+w} of ${N}. Correct: ${r}. Missed: ${w}.`;
-  $("grid").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("sheet").classList.remove("on");go(+b.dataset.i)});
-  $("sheet").classList.add("on");
+
+function pick(k){ if(N===0||ans[cur]!==null) return; ans[cur]=k; save(); render(); }
+
+function go(i,fromJump){
+  if(N===0){ if(fromJump) closeSheet(); return; }
+  cur=Math.max(0,Math.min(N-1,i));
+  history.replaceState(null,"","#q"+(cur+1));
+  render(); window.scrollTo(0,0);
+  if(fromJump) closeSheet();
 }
-$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
-$("jump").onclick=sheet;$("close").onclick=()=>$("sheet").classList.remove("on");
-const m=location.hash.match(/^#q(\d+)$/);if(m)cur=Math.max(0,Math.min(N-1,+m[1]-1));
-render();
+
+/* ---------- JUMP SHEET ---------- */
+function buildGrid(){
+  let c=0,w=0;
+  let h="";
+  Q.forEach((q,i)=>{
+    const a=ans[i]; let cls="tile", g="";
+    if(a!==null){ if(a===q.ans){cls+=" ok";g="✓";c++;} else {cls+=" no";g="✗";w++;} }
+    if(i===cur) cls+=" cur";
+    h+='<button class="'+cls+'" data-i="'+i+'" aria-label="Question '+(i+1)+(a===null?", not answered":(a===q.ans?", correct":", wrong"))+'">'+(i+1)+(g?'<small>'+g+'</small>':'')+'</button>';
+  });
+  $("grid").innerHTML=h;
+  $("sum").textContent=c+" correct, "+w+" wrong, "+(N-c-w)+" left";
+  document.querySelectorAll(".tile").forEach(t=>t.addEventListener("click",()=>go(+t.dataset.i,true)));
+}
+function openSheet(){ buildGrid(); $("sheetWrap").classList.add("open"); }
+function closeSheet(){ $("sheetWrap").classList.remove("open"); }
+
+$("openJump").addEventListener("click",openSheet);
+$("closeJump").addEventListener("click",closeSheet);
+$("scrim").addEventListener("click",closeSheet);
+$("nextUn").addEventListener("click",()=>{
+  for(let d=1;d<=N;d++){ const i=(cur+d)%N; if(ans[i]===null){ go(i,true); return; } }
+  $("sum").textContent=N===0?"No questions yet.":"Every question has an answer. Nice work.";
+});
+$("clearAll").addEventListener("click",()=>{
+  if(confirm("Clear all your answers?")){ ans=new Array(N).fill(null); save(); buildGrid(); render(); }
+});
+$("prev").addEventListener("click",()=>go(cur-1));
+$("next").addEventListener("click",()=>go(cur+1));
+
+document.addEventListener("keydown",e=>{
+  if($("sheetWrap").classList.contains("open")){ if(e.key==="Escape") closeSheet(); return; }
+  if(e.key==="ArrowRight") go(cur+1);
+  else if(e.key==="ArrowLeft") go(cur-1);
+  else{
+    const k="abcd1234".indexOf(e.key.toLowerCase());
+    if(k>=0) pick(k%4);
+  }
+});
+window.addEventListener("hashchange",()=>{ const i=fromHash(); if(i!==null&&i!==cur){cur=i;render();window.scrollTo(0,0);} });
+
+/* start on hash question, else first unanswered, else first */
+(function init(){
+  const h=fromHash();
+  if(h!==null) cur=h;
+  else { const u=ans.findIndex(x=>x===null); cur=u<0?0:u; }
+  if(N>0) history.replaceState(null,"","#q"+(cur+1));
+  render();
+})();
 </script>
 </body>
 </html>
